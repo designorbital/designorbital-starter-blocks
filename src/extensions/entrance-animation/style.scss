@@ -1,0 +1,20 @@
+@use "../shared/animation";
+@use "entrance";
+@use "site";
+@include animation.run(".dosb-entrance");
+@include entrance.defaults(".dosb-entrance");
+@include entrance.effects;
+@include site.states(".dosb-entrance");
+
+@keyframes dosb-entrance-show {
+
+	to {
+		opacity: 1;
+	}
+}
+
+// A block coming in from the side must not make the page scroll sideways.
+// `clip` keeps sticky blocks working.
+:where(.wp-site-blocks):has(.dosb-entrance--fade-left, .dosb-entrance--fade-right) {
+	overflow-x: clip;
+}

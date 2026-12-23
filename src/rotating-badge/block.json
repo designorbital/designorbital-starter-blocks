@@ -1,0 +1,120 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/rotating-badge",
+	"version": "1.0.0",
+	"title": "Rotating Badge (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"description": "Text on a circle that turns around an image, a number or a heading, such as a \"25+ years of experience\" badge.",
+	"keywords": [ "badge", "circle text", "circular text", "rotating text", "spinning", "stamp", "seal" ],
+	"textdomain": "designorbital-starter-blocks",
+	"dosbGroup": "content",
+	"attributes": {
+		"text": {
+			"type": "string",
+			"default": "Years of experience"
+		},
+		"separator": {
+			"type": "string",
+			"default": "•"
+		},
+		"repeat": {
+			"type": "number",
+			"default": 2
+		},
+		"textSize": {
+			"type": "number",
+			"default": 16
+		},
+		"startAngle": {
+			"type": "number",
+			"default": 0
+		},
+		"fitText": {
+			"type": "boolean",
+			"default": true
+		},
+		"ringInset": {
+			"type": "number",
+			"default": 0
+		},
+		"centerBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"centerColor": {
+			"type": "string",
+			"default": ""
+		},
+		"size": {
+			"type": "object",
+			"default": { "base": 200 }
+		},
+		"centerSize": {
+			"type": "object",
+			"default": { "base": 100 }
+		},
+		"spin": {
+			"type": "boolean",
+			"default": true
+		},
+		"speed": {
+			"type": "number",
+			"default": 15
+		},
+		"direction": {
+			"type": "string",
+			"enum": [ "clockwise", "counterclockwise" ],
+			"default": "clockwise"
+		},
+		"pauseOnHover": {
+			"type": "boolean",
+			"default": false
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"linkTarget": {
+			"type": "string",
+			"default": ""
+		},
+		"rel": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ],
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": true,
+			"link": false
+		},
+		"spacing": {
+			"margin": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"shadow": true,
+		"typography": {
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalTextDecoration": true,
+			"__experimentalLetterSpacing": true
+		}
+	},
+	"allowedBlocks": [ "core/image", "core/heading", "core/paragraph", "designorbital-starter-blocks/number-counter" ],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

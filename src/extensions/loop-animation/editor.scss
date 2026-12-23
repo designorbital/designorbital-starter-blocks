@@ -1,0 +1,14 @@
+@use "../shared/animation";
+@use "loop";
+
+// "Preview" in the canvas. Blocks have these classes only while it is on.
+@include animation.run(".dosb-loop");
+@include loop.defaults;
+@include loop.effects;
+
+// The panel.
+.dosb-loop-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}

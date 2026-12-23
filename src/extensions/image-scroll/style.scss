@@ -1,0 +1,4 @@
+@use "scroll";
+
+// Also when a link in the image has the keyboard focus.
+@include scroll.scroll(".dosb-image-scroll:is(:hover, :focus-within)");

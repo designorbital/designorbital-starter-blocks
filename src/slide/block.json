@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/slide",
+	"version": "1.0.0",
+	"title": "Slide (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"parent": [ "designorbital-starter-blocks/slider" ],
+	"description": "One slide of a Slider. Add any blocks inside it.",
+	"keywords": [ "carousel", "slideshow" ],
+	"textdomain": "designorbital-starter-blocks",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"reusable": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": true,
+			"link": true
+		},
+		"background": {
+			"backgroundImage": true,
+			"backgroundSize": true
+		},
+		"spacing": {
+			"padding": true,
+			"blockGap": true
+		},
+		"dimensions": {
+			"minHeight": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"layout": {
+			"allowSwitching": true,
+			"default": {
+				"type": "default"
+			}
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

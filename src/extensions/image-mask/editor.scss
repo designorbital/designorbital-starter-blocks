@@ -1,0 +1,26 @@
+@use "mask";
+@include mask.mask;
+
+// The panel.
+.dosb-image-mask-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.dosb-image-mask-shapes {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+
+	.components-button {
+		justify-content: center;
+		height: 52px;
+		padding: 0;
+	}
+
+	svg {
+		width: 28px;
+		height: 28px;
+	}
+}

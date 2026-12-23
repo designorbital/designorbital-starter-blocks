@@ -1,0 +1,53 @@
+// The settings of a block without its own. Set on every animated block, so a
+// block inside another one does not take over its parent's.
+@mixin defaults($selector) {
+
+	:where(#{$selector}) {
+		--dosb-entrance-name: dosb-entrance;
+		--dosb-entrance-translate: none;
+		--dosb-entrance-scale: none;
+		--dosb-entrance-duration: 800ms;
+		--dosb-entrance-delay: 0ms;
+		--dosb-entrance-distance: 40px;
+		--dosb-entrance-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+}
+
+@mixin play {
+	--dosb-entrance-run:
+		var(--dosb-entrance-name) var(--dosb-entrance-duration)
+		var(--dosb-entrance-easing) var(--dosb-entrance-delay) backwards;
+}
+
+@mixin effects {
+
+	.dosb-entrance--fade-up {
+		--dosb-entrance-translate: 0 var(--dosb-entrance-distance);
+	}
+
+	.dosb-entrance--fade-down {
+		--dosb-entrance-translate: 0 calc(var(--dosb-entrance-distance) * -1);
+	}
+
+	.dosb-entrance--fade-left {
+		--dosb-entrance-translate: var(--dosb-entrance-distance) 0;
+	}
+
+	.dosb-entrance--fade-right {
+		--dosb-entrance-translate: calc(var(--dosb-entrance-distance) * -1) 0;
+	}
+
+	.dosb-entrance--zoom-in {
+		--dosb-entrance-scale: 0.9;
+	}
+
+	// Ends at the block's own look, so nothing stays behind on it.
+	@keyframes dosb-entrance {
+
+		from {
+			opacity: 0;
+			translate: var(--dosb-entrance-translate);
+			scale: var(--dosb-entrance-scale);
+		}
+	}
+}

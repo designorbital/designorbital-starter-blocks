@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/day-name",
+	"version": "0.1.0",
+	"title": "Day Name (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"ancestor": [
+		"designorbital-starter-blocks/hours-days"
+	],
+	"icon": "calendar",
+	"description": "The name of the day, such as Monday, or a range such as Mon – Fri.",
+	"textdomain": "designorbital-starter-blocks",
+	"dosbGroup": "content",
+	"usesContext": [
+		"dosb/days",
+		"dosb/dayFormat"
+	],
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"link": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalTextDecoration": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "badge",
+			"label": "Badge"
+		}
+	],
+	"style": "file:./style-index.css"
+}

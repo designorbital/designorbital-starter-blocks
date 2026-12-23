@@ -1,0 +1,2 @@
+.dosb-screen-size-picker .dosb-screen-size-picker__option.dosb-screen-size-picker__option{font-size:11px;padding-right:0;padding-left:0;position:relative}.dosb-screen-size-picker .dosb-screen-size-picker__option.has-value:after{background:currentcolor;border-radius:50%;content:"";height:4px;position:absolute;left:4px;top:4px;width:4px}
+.dosb-responsive-columns{display:flex;flex-direction:column;gap:16px}

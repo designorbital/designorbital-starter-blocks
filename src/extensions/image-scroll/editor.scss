@@ -1,0 +1,4 @@
+@use "scroll";
+
+// In the editor the image moves only while "Preview scroll" is on.
+@include scroll.scroll(".dosb-image-scroll.is-previewing-scroll:hover");

@@ -1,0 +1,164 @@
+// Hours Days: a plain list. The design comes from the blocks inside, the
+// theme and the styles below. Tints are mixed from the text colour, so they
+// suit light and dark themes.
+
+.dosb-hours-days {
+	--dosb-hours-tint: color-mix(in srgb, currentcolor 6%, transparent);
+	--dosb-hours-line: color-mix(in srgb, currentcolor 12%, transparent);
+	list-style: none;
+	padding-left: 0;
+	padding-right: 0;
+
+	> .dosb-hours-days__day {
+		margin-left: 0;
+
+		// Rows for another date.
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	// Today: colours only when picked under Color, so styles keep their own.
+	&.has-today-color > .is-today {
+		color: var(--dosb-hours-today-color);
+	}
+
+	&.has-today-background > .is-today {
+		background-color: var(--dosb-hours-today-background);
+	}
+
+	// Relative to the theme's own weight, so no fixed number.
+	&.has-today-bold > .is-today {
+		/* stylelint-disable-next-line font-weight-notation */
+		font-weight: bolder;
+	}
+
+	// Clean list: rows split by hairlines; today softly tinted.
+	&.is-style-clean > .dosb-hours-days__day {
+		padding: 0.75em;
+		border-bottom: 1px solid var(--dosb-hours-line);
+	}
+
+	&.is-style-clean.has-today-highlight:not(.has-today-background) > .is-today {
+		background-color: var(--dosb-hours-tint);
+	}
+
+	// Cards: every day on a soft tile; today outlined.
+	&.is-style-cards > .dosb-hours-days__day {
+		padding: 0.75em 1em;
+		border-radius: 12px;
+		background-color: var(--dosb-hours-tint);
+	}
+
+	&.is-style-cards.has-today-highlight > .is-today {
+		box-shadow: inset 0 0 0 1.5px currentcolor;
+	}
+
+	// Colorful: a soft colour per day. Fixed on purpose; a theme or the
+	// --dosb-hours-day-1 … 7 properties can change them.
+	&.is-style-colorful > .dosb-hours-days__day {
+		padding: 0.7em 1em;
+		border-radius: 12px;
+		color: #1e293b;
+		background-color: var(--dosb-hours-day, #f1f5f9);
+	}
+
+	&.is-style-colorful > :nth-child(7n + 1 of :not([hidden])) {
+		--dosb-hours-day: var(--dosb-hours-day-1, #dbeafe);
+	}
+
+	&.is-style-colorful > :nth-child(7n + 2 of :not([hidden])) {
+		--dosb-hours-day: var(--dosb-hours-day-2, #dcfce7);
+	}
+
+	&.is-style-colorful > :nth-child(7n + 3 of :not([hidden])) {
+		--dosb-hours-day: var(--dosb-hours-day-3, #ffedd5);
+	}
+
+	&.is-style-colorful > :nth-child(7n + 4 of :not([hidden])) {
+		--dosb-hours-day: var(--dosb-hours-day-4, #ede9fe);
+	}
+
+	&.is-style-colorful > :nth-child(7n + 5 of :not([hidden])) {
+		--dosb-hours-day: var(--dosb-hours-day-5, #fce7f3);
+	}
+
+	&.is-style-colorful > :nth-child(7n + 6 of :not([hidden])) {
+		--dosb-hours-day: var(--dosb-hours-day-6, #fef9c3);
+	}
+
+	&.is-style-colorful > :nth-child(7n + 7 of :not([hidden])) {
+		--dosb-hours-day: var(--dosb-hours-day-7, #fee2e2);
+	}
+
+	&.is-style-colorful.has-today-highlight > .is-today {
+		box-shadow: inset 0 0 0 2px color-mix(in srgb, currentcolor 35%, transparent);
+	}
+
+	// Timeline: a line with a dot per day; today's dot in full colour.
+	&.is-style-timeline > .dosb-hours-days__day {
+		position: relative;
+		padding: 0.6em 0.9em 0.6em 2.25em;
+		background-clip: content-box;
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 0.6em;
+			width: 2px;
+			background-color: var(--dosb-hours-line);
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 0.6em;
+			width: 0.75em;
+			height: 0.75em;
+			border-radius: 50%;
+			background-color: color-mix(in srgb, currentcolor 30%, transparent);
+			transform: translate(calc(-50% + 1px), -50%);
+		}
+
+		> * {
+			padding: 0.55em 0.9em;
+			border-radius: 10px;
+			background-color: var(--dosb-hours-tint);
+		}
+	}
+
+	&.is-style-timeline > :nth-child(1 of :not([hidden]))::before {
+		top: 50%;
+	}
+
+	&.is-style-timeline > :nth-last-child(1 of :not([hidden]))::before {
+		bottom: 50%;
+	}
+
+	&.is-style-timeline.has-today-highlight > .is-today::after {
+		background-color: var(--dosb-hours-today-background, currentcolor);
+		box-shadow: 0 0 0 3px color-mix(in srgb, currentcolor 15%, transparent);
+	}
+
+	// Menu: day …… hours, with a dotted leader.
+	&.is-style-menu > .dosb-hours-days__day > * {
+		align-items: baseline;
+	}
+
+	&.is-style-menu .wp-block-designorbital-starter-blocks-day-name {
+		display: flex;
+		flex: 1;
+		gap: 0.5em;
+		align-items: baseline;
+
+		&::after {
+			content: "";
+			flex: 1;
+			min-width: 1em;
+			border-bottom: 2px dotted color-mix(in srgb, currentcolor 35%, transparent);
+		}
+	}
+}

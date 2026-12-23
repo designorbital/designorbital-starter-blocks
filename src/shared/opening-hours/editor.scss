@@ -1,0 +1,74 @@
+// The hours form, in the block sidebar and on Settings → Opening Hours.
+
+.dosb-hours-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.dosb-hours-editor__day {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.dosb-hours-editor__slot {
+	position: relative;
+	display: grid;
+	// Two equal fields; minmax(0, 1fr) lets them fit the narrow sidebar.
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 8px;
+	align-items: end;
+
+	// The remove button sits at the end of the label line, so the fields get
+	// the full width.
+	// The sidebar adds a bottom margin to every field but the last, which
+	// would put two fields out of line.
+	.dosb-hours-editor & > .components-base-control {
+		margin-bottom: 0;
+	}
+
+	> .components-button {
+		position: absolute;
+		top: -4px;
+		right: 0;
+	}
+}
+
+.dosb-hours-editor__hint {
+	grid-column: 1 / -1;
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}
+
+.dosb-hours-editor__read,
+.dosb-hours-editor__note {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+}
+
+.components-panel__body > .dosb-hours-editor__note {
+	margin-bottom: 16px;
+}
+
+.dosb-hours-editor__read {
+	color: inherit;
+	font-size: 13px;
+}
+
+.dosb-hours-panel__section {
+	margin-top: 24px;
+	padding-top: 16px;
+	border-top: 1px solid #e0e0e0;
+}
+
+.dosb-hours-panel__heading {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}

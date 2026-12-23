@@ -1,0 +1,101 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-starter-blocks/hours-days",
+  "version": "0.1.0",
+  "title": "Hours Days (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "ancestor": [
+    "designorbital-starter-blocks/opening-hours"
+  ],
+  "icon": "list-view",
+  "description": "Repeats its blocks once for every day of the week. Design one day and every day follows.",
+  "textdomain": "designorbital-starter-blocks",
+  "dosbGroup": "content",
+  "attributes": {
+    "highlightToday": {
+      "type": "boolean",
+      "default": true
+    },
+    "todayBold": {
+      "type": "boolean",
+      "default": true
+    },
+    "todayTextColor": {
+      "type": "string"
+    },
+    "customTodayTextColor": {
+      "type": "string"
+    },
+    "todayBackgroundColor": {
+      "type": "string"
+    },
+    "customTodayBackgroundColor": {
+      "type": "string"
+    }
+  },
+  "usesContext": [
+    "dosb/groupDays",
+    "dosb/dayFormat",
+    "dosb/hoursSource",
+    "dosb/ownHours"
+  ],
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "interactivity": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "layout": true,
+    "color": {
+      "background": true,
+      "text": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": {
+        "__experimentalDefault": "0.5em"
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "styles": [
+    {
+      "name": "default",
+      "label": "Default",
+      "isDefault": true
+    },
+    {
+      "name": "clean",
+      "label": "Clean list"
+    },
+    {
+      "name": "cards",
+      "label": "Cards"
+    },
+    {
+      "name": "colorful",
+      "label": "Colorful"
+    },
+    {
+      "name": "timeline",
+      "label": "Timeline"
+    },
+    {
+      "name": "menu",
+      "label": "Menu"
+    }
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,2 @@
+.dosb-design-modal .block-editor-block-patterns-list{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.dosb-price-switcher-option{border-bottom:1px solid #ddd;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;padding-bottom:16px}

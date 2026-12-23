@@ -1,0 +1,24 @@
+/**
+ * Number Counter: front end and editor.
+ *
+ * Font size, weight and colour come from the theme until the block's own
+ * settings are set. Equal-width digits keep the number from shifting while
+ * it counts.
+ */
+
+.wp-block-designorbital-starter-blocks-number-counter {
+	font-variant-numeric: tabular-nums;
+}
+
+// The full number for screen readers, read once instead of every step.
+.dosb-number-counter__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}

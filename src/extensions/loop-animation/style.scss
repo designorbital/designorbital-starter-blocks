@@ -1,0 +1,5 @@
+@use "../shared/animation";
+@use "loop";
+@include animation.run(".dosb-loop");
+@include loop.defaults;
+@include loop.effects;

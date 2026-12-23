@@ -1,0 +1,114 @@
+// Open Status: plain text by default; colours and type come from the theme.
+
+.wp-block-designorbital-starter-blocks-open-status {
+	// Padding and borders stay inside the content column.
+	box-sizing: border-box;
+
+	// Only the Pill uses this wrapper.
+	.dosb-hours-open-status__text {
+		display: contents;
+	}
+
+	// A margin, not spaces: spaces at the start are dropped in the Pill's
+	// flex layout.
+	.dosb-hours-open-status__detail:not(:empty)::before {
+		content: "·";
+		margin: 0 0.4em;
+	}
+
+	// Pill: an outline in the text colour. Not inline: WordPress's layouts
+	// cannot place an inline block, and it would leave the content column.
+	&.is-style-pill {
+		display: flex;
+		width: fit-content;
+		max-width: 100%;
+		padding: 0.25em 0.9em;
+		border: 1px solid currentcolor;
+
+		// Fully round on one line, a tidy box on two.
+		border-radius: 1.4em;
+
+		// The dot sits in the gap. On a narrow screen the detail moves to a
+		// second line, and the clip hides the dot that would start it. The
+		// padding keeps the clip clear of the letters.
+		.dosb-hours-open-status__text {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0 1.1em;
+			align-items: center;
+			margin: 0 -0.2em;
+			padding: 0 0.2em;
+			overflow-x: clip;
+		}
+
+		.dosb-hours-open-status__detail {
+			position: relative;
+
+			&:empty {
+				display: none;
+			}
+
+			&:not(:empty)::before {
+				position: absolute;
+				inset-inline-end: calc(100% + 0.4em);
+				margin: 0;
+			}
+		}
+	}
+
+	// Marker: in the colour of the status, green or red unless one is picked.
+	--dosb-hours-state: var(--dosb-hours-open, #16a34a);
+
+	&.is-closed {
+		--dosb-hours-state: var(--dosb-hours-closed, #dc2626);
+	}
+
+	.dosb-hours-open-status__marker {
+		display: inline-block;
+		margin-inline-end: 0.5em;
+		color: var(--dosb-hours-state);
+
+		&.is-dot {
+			width: 0.6em;
+			height: 0.6em;
+			border-radius: 50%;
+			background-color: currentcolor;
+			vertical-align: 0.05em;
+		}
+	}
+
+	// Banner: a green or red bar, the detail on its own line. The block's
+	// own colour settings win.
+	&.is-style-banner {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15em;
+		padding: 1em 1.25em;
+		border-radius: 14px;
+		color: #fff;
+		background-color: var(--dosb-hours-open, #166534);
+
+		// The bar has the colour already.
+		.dosb-hours-open-status__marker {
+			color: inherit;
+		}
+
+		.dosb-hours-open-status__label {
+			font-size: 1.15em;
+			font-weight: 600;
+		}
+
+		.dosb-hours-open-status__detail {
+			opacity: 0.85;
+
+			&::before {
+				content: none;
+			}
+		}
+	}
+
+	&.is-style-banner.is-closed {
+		background-color: var(--dosb-hours-closed, #991b1b);
+	}
+}
+

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-starter-blocks/number-counter",
+  "version": "1.0.0",
+  "title": "Number Counter (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "description": "Count up to a number when it scrolls into view, with a prefix, a suffix and your site's number format.",
+  "keywords": [
+    "counter",
+    "count up",
+    "number",
+    "stats",
+    "statistics",
+    "figures"
+  ],
+  "textdomain": "designorbital-starter-blocks",
+  "dosbGroup": "content",
+  "attributes": {
+    "startNumber": {
+      "type": "number",
+      "default": 0
+    },
+    "endNumber": {
+      "type": "number",
+      "default": 100
+    },
+    "decimals": {
+      "type": "number",
+      "default": 0
+    },
+    "separator": {
+      "type": "boolean",
+      "default": true
+    },
+    "prefix": {
+      "type": "string",
+      "default": ""
+    },
+    "suffix": {
+      "type": "string",
+      "default": ""
+    },
+    "duration": {
+      "type": "number",
+      "default": 2
+    },
+    "repeat": {
+      "type": "boolean",
+      "default": false
+    },
+    "tagName": {
+      "type": "string",
+      "enum": [
+        "div",
+        "p",
+        "span",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6"
+      ],
+      "default": "div"
+    }
+  },
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "anchor": true,
+    "color": {
+      "background": true,
+      "text": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true,
+        "textAlign": true
+      }
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

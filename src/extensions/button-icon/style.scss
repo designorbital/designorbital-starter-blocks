@@ -1,0 +1,17 @@
+@use "icon";
+
+.dosb-button-icon-wrap {
+	white-space: nowrap;
+}
+
+.wp-block-button .dosb-button-icon {
+	@include icon.icon-box;
+
+	&.dosb-button-icon--before {
+		@include icon.icon-box-before;
+	}
+}
+
+[dir="rtl"] .dosb-button-icon--directional {
+	transform: scaleX(-1);
+}

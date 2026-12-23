@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/slider",
+	"version": "1.0.0",
+	"title": "Slider (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"description": "Show slides one after another, with arrows, pagination and optional autoplay.",
+	"keywords": [ "carousel", "slideshow", "swiper", "testimonials", "logos" ],
+	"textdomain": "designorbital-starter-blocks",
+	"dosbGroup": "content",
+	"allowedBlocks": [ "designorbital-starter-blocks/slide" ],
+	"attributes": {
+		"settings": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "dosb-slider",
+	"viewScript": "dosb-slider",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,18 @@
+// The icon's box, the same on the site and in the editor. It stays inline, so
+// the button keeps WordPress's own text alignment, width and wrapping.
+@mixin icon-box {
+	display: inline-block;
+	box-sizing: content-box;
+	width: var(--dosb-button-icon-size, 1.25em);
+	height: var(--dosb-button-icon-size, 1.25em);
+	margin: 0;
+	margin-inline-start: var(--dosb-button-icon-gap, 0.5em);
+	// Centered on the capital letters; 0.7em where a browser lacks `cap`.
+	vertical-align: calc((0.7em - var(--dosb-button-icon-size, 1.25em)) / 2);
+	vertical-align: calc((1cap - var(--dosb-button-icon-size, 1.25em)) / 2);
+}
+
+@mixin icon-box-before {
+	margin-inline-start: 0;
+	margin-inline-end: var(--dosb-button-icon-gap, 0.5em);
+}

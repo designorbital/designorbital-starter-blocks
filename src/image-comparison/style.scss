@@ -1,0 +1,166 @@
+/**
+ * Image Comparison: front end and editor.
+ *
+ * --dosb-image-comparison-position is the divider position, set by the
+ * block. Fixed default colours, never theme presets.
+ */
+
+.wp-block-designorbital-starter-blocks-image-comparison {
+	position: relative;
+	margin-inline: 0;
+	overflow: hidden;
+}
+
+.dosb-image-comparison__frame {
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+	border-radius: inherit;
+	cursor: ew-resize;
+	// Lets the page scroll up and down on touch while dragging sideways.
+	touch-action: pan-y;
+	user-select: none;
+
+	.is-vertical & {
+		cursor: ns-resize;
+		touch-action: pan-x;
+	}
+}
+
+.dosb-image-comparison__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+// The before image lies on top and is cut at the divider.
+.dosb-image-comparison__before {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 calc(100% - var(--dosb-image-comparison-position, 50%)) 0 0);
+
+	.is-vertical & {
+		clip-path: inset(0 0 calc(100% - var(--dosb-image-comparison-position, 50%)) 0);
+	}
+}
+
+.dosb-image-comparison__label {
+	position: absolute;
+	top: 12px;
+	padding: 4px 10px;
+	border-radius: 4px;
+	background: rgb(0 0 0 / 55%);
+	color: #fff;
+	font-size: 13px;
+	line-height: 1.4;
+	pointer-events: none;
+}
+
+.dosb-image-comparison__label--before {
+	left: 12px;
+}
+
+.dosb-image-comparison__label--after {
+	right: 12px;
+
+	.is-vertical & {
+		top: auto;
+		right: auto;
+		bottom: 12px;
+		left: 12px;
+	}
+}
+
+// Moved by keyboard and read by screen readers; the pointer uses the frame.
+.dosb-image-comparison__range {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.dosb-image-comparison__handle {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--dosb-image-comparison-position, 50%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 0;
+	pointer-events: none;
+
+	// The divider line.
+	&::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		background: #fff;
+		box-shadow: 0 0 4px rgb(0 0 0 / 35%);
+	}
+
+	.is-vertical & {
+		top: var(--dosb-image-comparison-position, 50%);
+		right: 0;
+		bottom: auto;
+		left: 0;
+		width: auto;
+		height: 0;
+
+		&::before {
+			top: auto;
+			right: 0;
+			bottom: auto;
+			left: 0;
+			width: auto;
+			height: 2px;
+		}
+	}
+}
+
+.dosb-image-comparison__knob {
+	position: relative;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #fff;
+	color: #1e1e1e;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+
+	svg {
+		width: 24px;
+		height: 24px;
+	}
+
+	.is-vertical & svg {
+		transform: rotate(90deg);
+	}
+}
+
+// Keyboard focus shows on the handle.
+.dosb-image-comparison__range:focus-visible + .dosb-image-comparison__handle .dosb-image-comparison__knob {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 6px #1e1e1e;
+}
+
+// Editor: the two image placeholders side by side.
+.dosb-image-comparison__placeholders {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+}

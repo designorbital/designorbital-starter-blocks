@@ -1,0 +1,28 @@
+@use "entrance";
+
+// On the site a block waits, invisible, until view.js sees it on the screen.
+// The script keeps the state in an attribute of its own. Nothing is hidden
+// without JavaScript, in print or for visitors who prefer reduced motion.
+// Should the script not arrive, the block shows by itself.
+@mixin states($selector) {
+
+	@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+
+		#{$selector} {
+
+			&:not([data-dosb-entrance]) {
+				--dosb-entrance-run: dosb-entrance-show 1ms linear 4s forwards;
+
+				opacity: 0;
+			}
+
+			&[data-dosb-entrance="wait"] {
+				opacity: 0;
+			}
+
+			&[data-dosb-entrance="in"] {
+				@include entrance.play;
+			}
+		}
+	}
+}

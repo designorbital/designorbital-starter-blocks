@@ -1,0 +1,146 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-starter-blocks/countdown",
+  "version": "1.0.0",
+  "title": "Countdown Timer (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "description": "Count down the days, hours, minutes and seconds to a date, in your site's time zone.",
+  "keywords": [
+    "countdown",
+    "timer",
+    "sale",
+    "launch",
+    "coming soon",
+    "deadline",
+    "offer"
+  ],
+  "textdomain": "designorbital-starter-blocks",
+  "dosbGroup": "content",
+  "attributes": {
+    "endDate": {
+      "type": "string",
+      "default": ""
+    },
+    "showDays": {
+      "type": "boolean",
+      "default": true
+    },
+    "showHours": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMinutes": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSeconds": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLabels": {
+      "type": "boolean",
+      "default": true
+    },
+    "labels": {
+      "type": "object",
+      "default": {}
+    },
+    "separator": {
+      "type": "string",
+      "default": ""
+    },
+    "twoDigits": {
+      "type": "boolean",
+      "default": true
+    },
+    "justify": {
+      "type": "string",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "default": "center"
+    },
+    "labelSize": {
+      "type": "number"
+    },
+    "labelColor": {
+      "type": "string",
+      "default": ""
+    },
+    "boxColor": {
+      "type": "string",
+      "default": ""
+    },
+    "expiry": {
+      "type": "string",
+      "default": "zero"
+    },
+    "expiredMessage": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "styles": [
+    {
+      "name": "plain",
+      "label": "Plain",
+      "isDefault": true
+    },
+    {
+      "name": "boxed",
+      "label": "Boxed"
+    },
+    {
+      "name": "outlined",
+      "label": "Outlined"
+    }
+  ],
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "background": true,
+      "text": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true,
+      "__experimentalDefaultControls": {
+        "blockGap": true
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

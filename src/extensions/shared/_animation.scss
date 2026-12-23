@@ -1,0 +1,21 @@
+// Entrance Animation and Loop Animation can share a block, but a block has
+// only one `animation` property. Both stylesheets print the same rule, and each
+// fills in its own half. The loop is added to the movement below it (an
+// entrance, or a hover effect) instead of replacing it. The halves are reset on
+// every animated block, so a block inside another one does not take over its
+// parent's.
+@mixin run($selector) {
+
+	:where(#{$selector}) {
+		--dosb-entrance-run: none;
+		--dosb-loop-run: none;
+	}
+
+	@media screen and (prefers-reduced-motion: no-preference) {
+
+		#{$selector} {
+			animation: var(--dosb-entrance-run), var(--dosb-loop-run);
+			animation-composition: replace, add;
+		}
+	}
+}

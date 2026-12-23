@@ -1,0 +1,10 @@
+// On the image itself, not its block: that can be wider, and holds the caption.
+@mixin mask {
+
+	.dosb-image-mask :is(img, .wp-block-post-featured-image__overlay) {
+		mask-image: var(--dosb-image-mask);
+		mask-repeat: no-repeat;
+		mask-position: var(--dosb-image-mask-position, center);
+		mask-size: var(--dosb-image-mask-size, contain);
+	}
+}

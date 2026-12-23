@@ -1,0 +1,492 @@
+/**
+ * Slider: front end and editor.
+ *
+ * Holds only the parts of Swiper's own CSS the slider uses. Colors default to
+ * neutral values or currentColor, never to theme presets. One slide shows at a
+ * time unless --dosb-slider-per-view and --dosb-slider-gap are set. The
+ * spacings and the dot size
+ * (--dosb-slider-arrows-offset-x/-y, --dosb-slider-pagination-offset-x/-y,
+ * --dosb-slider-dot-size) are set only when chosen, so each rule names its
+ * own default.
+ */
+
+.dosb-slider {
+	--dosb-slider-arrow-size: 44px;
+	--dosb-slider-per-view: 1;
+	--dosb-slider-gap: 0px;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.dosb-slider__stage {
+	position: relative;
+}
+
+.dosb-slider--arrows-outside > .dosb-slider__stage {
+	padding-inline: calc(var(--dosb-slider-arrow-size) + var(--dosb-slider-arrows-offset-x, 12px));
+}
+
+/* Swiper's container and track. */
+.dosb-slider__viewport {
+	position: relative;
+	z-index: 1;
+	overflow: hidden;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dosb-slider .dosb-slider__track {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	gap: 0;
+	box-sizing: content-box;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	transition-property: transform;
+	transition-timing-function: var(--swiper-wrapper-transition-timing-function, initial);
+	list-style: none;
+}
+
+.dosb-slider .dosb-slider__track > * {
+	position: relative;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	max-width: none;
+	height: auto;
+	margin-block: 0;
+	transition-property: transform;
+}
+
+/* The layout before Swiper starts, and in the editor: no jump on load. */
+.dosb-slider__viewport:not(.swiper-initialized) > .dosb-slider__track > * {
+	width: calc((100% - (var(--dosb-slider-per-view) - 1) * var(--dosb-slider-gap)) / var(--dosb-slider-per-view));
+	margin-inline-end: var(--dosb-slider-gap);
+}
+
+/* The parts of Swiper's CSS in use. */
+.dosb-slider .swiper-horizontal {
+	touch-action: pan-y;
+}
+
+.dosb-slider .swiper-android .swiper-slide,
+.dosb-slider .swiper-ios .swiper-slide,
+.dosb-slider .swiper-wrapper {
+	transform: translate3d(0, 0, 0);
+}
+
+.dosb-slider .swiper-autoheight .swiper-wrapper {
+	align-items: flex-start;
+	transition-property: transform, height;
+}
+
+.dosb-slider .swiper-backface-hidden .swiper-slide {
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+.dosb-slider .swiper-notification {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: -1000;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Arrows. */
+.dosb-slider__arrow {
+	z-index: 2;
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--dosb-slider-arrow-size);
+	height: var(--dosb-slider-arrow-size);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--dosb-slider-arrow-background, #fff);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+	color: var(--dosb-slider-arrow-color, #1e1e1e);
+	cursor: pointer;
+	transition: opacity 0.2s ease;
+	appearance: none;
+
+	svg {
+		width: 50%;
+		height: 50%;
+	}
+
+	&:hover {
+		opacity: 0.85;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+
+	&.is-disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	&.is-locked {
+		display: none;
+	}
+}
+
+.dosb-slider__arrow--prev svg {
+	transform: scaleX(-1);
+}
+
+.dosb-slider:dir(rtl) .dosb-slider__arrow--prev svg {
+	transform: none;
+}
+
+.dosb-slider:dir(rtl) .dosb-slider__arrow--next svg {
+	transform: scaleX(-1);
+}
+
+.dosb-slider--arrows-sides,
+.dosb-slider--arrows-outside {
+
+	.dosb-slider__arrow {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+}
+
+.dosb-slider--arrows-sides {
+
+	.dosb-slider__arrow--prev {
+		inset-inline-start: var(--dosb-slider-arrows-offset-x, 12px);
+	}
+
+	.dosb-slider__arrow--next {
+		inset-inline-end: var(--dosb-slider-arrows-offset-x, 12px);
+	}
+}
+
+.dosb-slider--arrows-outside {
+
+	.dosb-slider__arrow--prev {
+		inset-inline-start: 0;
+	}
+
+	.dosb-slider__arrow--next {
+		inset-inline-end: 0;
+	}
+}
+
+/* Arrows at the top or bottom of the sides. */
+.dosb-slider--arrows-sides.dosb-slider--arrows-align-top .dosb-slider__arrow {
+	top: var(--dosb-slider-arrows-offset-y, 12px);
+	transform: none;
+}
+
+.dosb-slider--arrows-sides.dosb-slider--arrows-align-bottom .dosb-slider__arrow {
+	top: auto;
+	bottom: var(--dosb-slider-arrows-offset-y, 12px);
+	transform: none;
+}
+
+.dosb-slider--arrows-outside.dosb-slider--arrows-align-top .dosb-slider__arrow {
+	top: var(--dosb-slider-arrows-offset-y, 0px);
+	transform: none;
+}
+
+.dosb-slider--arrows-outside.dosb-slider--arrows-align-bottom .dosb-slider__arrow {
+	top: auto;
+	bottom: var(--dosb-slider-arrows-offset-y, 0px);
+	transform: none;
+}
+
+/* The row below the slides. */
+.dosb-slider__bar {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	justify-content: center;
+	margin-top: var(--dosb-slider-pagination-offset-y, 16px);
+}
+
+.dosb-slider__bar--arrows {
+	margin-top: var(--dosb-slider-arrows-offset-y, 16px);
+}
+
+.dosb-slider__bar--start {
+	justify-content: flex-start;
+	padding-inline-start: var(--dosb-slider-pagination-offset-x, 0px);
+}
+
+.dosb-slider__bar--end {
+	justify-content: flex-end;
+	padding-inline-end: var(--dosb-slider-pagination-offset-x, 0px);
+}
+
+/* A row of arrows only takes the arrows' distances. */
+.dosb-slider__bar--arrows.dosb-slider__bar--start {
+	padding-inline-start: var(--dosb-slider-arrows-offset-x, 0px);
+}
+
+.dosb-slider__bar--arrows.dosb-slider__bar--end {
+	padding-inline-end: var(--dosb-slider-arrows-offset-x, 0px);
+}
+
+/* Pagination. */
+.dosb-slider__pagination {
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	align-items: center;
+	justify-content: center;
+	color: var(--dosb-slider-pagination-color, currentColor);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+
+	&.is-locked {
+		display: none;
+	}
+}
+
+.dosb-slider--pagination-overlay .dosb-slider__pagination {
+	position: absolute;
+	inset-inline: 0;
+	bottom: var(--dosb-slider-pagination-offset-y, 16px);
+}
+
+/* Over the slides: the place picked in the alignment matrix. */
+.dosb-slider--pagination-v-top .dosb-slider__pagination {
+	top: var(--dosb-slider-pagination-offset-y, 16px);
+	bottom: auto;
+}
+
+.dosb-slider--pagination-v-center .dosb-slider__pagination {
+	top: 50%;
+	bottom: auto;
+	transform: translateY(-50%);
+}
+
+.dosb-slider--pagination-h-left .dosb-slider__pagination {
+	inset-inline-start: var(--dosb-slider-pagination-offset-x, 16px);
+	inset-inline-end: auto;
+	justify-content: flex-start;
+}
+
+.dosb-slider--pagination-h-right .dosb-slider__pagination {
+	inset-inline-start: auto;
+	inset-inline-end: var(--dosb-slider-pagination-offset-x, 16px);
+	justify-content: flex-end;
+}
+
+.dosb-slider__pagination .dosb-slider__dot {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: content-box;
+	min-width: 0;
+	height: 24px;
+	margin: 0;
+	padding: 0 calc(var(--dosb-slider-dot-gap, 12px) / 2);
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	appearance: none;
+
+	&::before {
+		content: "";
+		width: var(--dosb-slider-dot-size, 10px);
+		height: var(--dosb-slider-dot-size, 10px);
+		border-radius: 999px;
+		background: currentcolor;
+		opacity: 0.3;
+		transition: width 0.2s ease, opacity 0.2s ease;
+	}
+
+	&:hover::before {
+		opacity: 0.6;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 1px;
+		border-radius: 999px;
+	}
+}
+
+.dosb-slider__pagination .dosb-slider__dot--active::before {
+	width: calc(var(--dosb-slider-dot-size, 10px) * 2.4);
+	opacity: 1;
+}
+
+/* Dots as a column, the pill upright. */
+.dosb-slider--pagination-vertical .dosb-slider__pagination {
+	flex-direction: column;
+}
+
+.dosb-slider--pagination-vertical .dosb-slider__pagination .dosb-slider__dot {
+	width: 24px;
+	height: auto;
+	padding: calc(var(--dosb-slider-dot-gap, 12px) / 2) 0;
+}
+
+/* An inactive color, when chosen, replaces the faded active color. */
+.dosb-slider--pagination-inactive-color .dosb-slider__dot:not(.dosb-slider__dot--active)::before {
+	background: var(--dosb-slider-pagination-inactive-color);
+	opacity: 1;
+}
+
+.dosb-slider--pagination-vertical .dosb-slider__pagination .dosb-slider__dot--active::before {
+	width: var(--dosb-slider-dot-size, 10px);
+	height: calc(var(--dosb-slider-dot-size, 10px) * 2.4);
+}
+
+/* Dot style: Dots, every dot the same size. Pill is the default above. */
+.dosb-slider.dosb-slider--dots-dots .dosb-slider__pagination .dosb-slider__dot--active::before {
+	width: var(--dosb-slider-dot-size, 10px);
+	height: var(--dosb-slider-dot-size, 10px);
+}
+
+/* Pause button, shown while autoplay is on. */
+.dosb-slider__pause {
+	position: absolute;
+	inset-inline-end: 12px;
+	bottom: 12px;
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	cursor: pointer;
+	appearance: none;
+
+	svg {
+		width: 16px;
+		height: 16px;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: -4px;
+	}
+}
+
+.dosb-slider--pause-bottom-left .dosb-slider__pause,
+.dosb-slider--pause-top-left .dosb-slider__pause {
+	inset-inline-start: 12px;
+	inset-inline-end: auto;
+}
+
+.dosb-slider--pause-top-right .dosb-slider__pause,
+.dosb-slider--pause-top-left .dosb-slider__pause {
+	top: 12px;
+	bottom: auto;
+}
+
+.dosb-slider__play-icon,
+.dosb-slider__pause[aria-pressed="true"] .dosb-slider__pause-icon {
+	display: none;
+}
+
+.dosb-slider__pause[aria-pressed="true"] .dosb-slider__play-icon {
+	display: inline;
+}
+
+/*
+ * Arrows on hover only: hidden until the mouse is over the slider or a key
+ * moves focus into it. Touch screens (no hover) and the editor always show
+ * them.
+ */
+@media (hover: hover) {
+
+	.dosb-slider--arrows-hover:not(
+		:hover,
+		:has(:focus-visible),
+		.editor-styles-wrapper *
+	) > .dosb-slider__stage .dosb-slider__arrow {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.dosb-slider .dosb-slider__arrow {
+		transition: none;
+	}
+
+	.dosb-slider .dosb-slider__track,
+	.dosb-slider .dosb-slider__track > * {
+		transition-duration: 0s !important;
+	}
+}
+
+/* Editor, where Swiper does not run: show the chosen slide. */
+.editor-styles-wrapper .dosb-slider {
+	--dosb-slider-pv: var(--dosb-slider-per-view);
+	--dosb-slider-span: calc(100% + var(--dosb-slider-gap));
+	--dosb-slider-step: calc(var(--dosb-slider-span) / var(--dosb-slider-pv));
+}
+
+.editor-styles-wrapper .dosb-slider .dosb-slider__track {
+	transform: translateX(calc(var(--dosb-slider-index, 0) * -1 * var(--dosb-slider-step)));
+	transition: transform 0.3s ease;
+}
+
+.editor-styles-wrapper .dosb-slider:dir(rtl) .dosb-slider__track {
+	transform: translateX(calc(var(--dosb-slider-index, 0) * var(--dosb-slider-step)));
+}
+
+/*
+ * Fill height: the slider takes the height of the block around it (a grid or
+ * column cell stretched by taller neighbours), and so do its slides and the
+ * single block in each slide, such as a Cover. Where nothing around it is
+ * taller, the heights resolve to auto and the slides keep their own height.
+ */
+.dosb-slider--fill {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+
+	> .dosb-slider__stage {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-height: 0;
+	}
+
+	.dosb-slider__viewport {
+		flex: 1 1 auto;
+		width: 100%;
+	}
+
+	.dosb-slider__track {
+		height: 100%;
+	}
+
+	.dosb-slider__track > * {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.dosb-slider__track > * > :only-child {
+		flex-grow: 1;
+	}
+}

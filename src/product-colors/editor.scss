@@ -1,0 +1,7 @@
+// Editor only: rings in place of dots, where there is no color to show.
+
+.dosb-product-colors__list.is-empty .dosb-product-colors__dot {
+	border-style: dashed;
+	border-color: currentcolor;
+	opacity: 0.4;
+}

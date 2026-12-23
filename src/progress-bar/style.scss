@@ -1,0 +1,135 @@
+/**
+ * Progress Bar block: the bar, its label and value, stripes and the fill
+ * animation.
+ */
+
+@use "stripes";
+
+.wp-block-designorbital-starter-blocks-progress-bar {
+	color: currentcolor;
+
+	// A line uses the whole width it is given, also in a container that
+	// centres its items (it would shrink to its label otherwise).
+	&.dosb-progress-bar-line {
+		box-sizing: border-box;
+		width: 100%;
+	}
+
+	/*
+	 * Inherit the block's typography and color explicitly, so a heading tag
+	 * does not pick up the theme's h1–h6 font size, color or weight.
+	 */
+	.dosb-progress-bar-title {
+		margin: 0;
+		font-family: inherit;
+		font-size: inherit;
+		font-style: inherit;
+		font-weight: inherit;
+		line-height: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+		text-transform: inherit;
+	}
+
+	.dosb-progress-bar-value {
+		font-size: var(--dosb-progress-bar-value-size, inherit);
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		color: var(--dosb-progress-bar-value-color, inherit);
+		white-space: nowrap;
+	}
+
+	.dosb-progress-bar-fill {
+		transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+		transition-duration: var(--dosb-progress-bar-duration, 1.5s);
+	}
+
+	/* Line */
+
+	.dosb-progress-bar-header {
+		display: flex;
+		gap: 1em;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 0.5em;
+	}
+
+	/* Header with the label hidden — the value stays at the bar's end */
+
+	.dosb-progress-bar-header > .dosb-progress-bar-value:only-child {
+		margin-inline-start: auto;
+	}
+
+	.dosb-progress-bar-track {
+		position: relative;
+		height: var(--dosb-progress-bar-thickness, 10px);
+		overflow: hidden;
+		background-color: var(--dosb-progress-bar-track, color-mix(in srgb, currentcolor 15%, transparent));
+
+		.dosb-progress-bar-fill {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			width: calc(var(--dosb-progress-bar-value, 0) * 1%);
+			height: 100%;
+			background-color: var(--dosb-progress-bar-fill, currentcolor);
+			background-image: var(--dosb-progress-bar-fill-gradient, none);
+			border-radius: inherit;
+			transition-property: width;
+		}
+	}
+
+	&.dosb-progress-bar-rounded .dosb-progress-bar-track {
+		border-radius: 999px;
+	}
+
+	/* Value inside the fill */
+
+	&.dosb-progress-bar-value-inside .dosb-progress-bar-fill {
+		padding-inline: 0.5em;
+
+		.dosb-progress-bar-value {
+			font-size: var(--dosb-progress-bar-value-size, 0.75em);
+			color: var(--dosb-progress-bar-value-color, #fff);
+		}
+	}
+
+	/* Stripes */
+
+	&.dosb-progress-bar-striped .dosb-progress-bar-fill {
+
+		@include stripes.striped-fill;
+	}
+
+	&.dosb-progress-bar-striped-animated .dosb-progress-bar-fill {
+		animation: dosb-progress-bar-stripes 1s linear infinite;
+	}
+
+	/*
+	 * Scroll animation start state. The value is set inline on the
+	 * wrapper, so it is reset on the fill instead.
+	 */
+
+	&.dosb-progress-bar-animate:not(.is-visible) .dosb-progress-bar-fill {
+		--dosb-progress-bar-value: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.dosb-progress-bar-fill {
+			transition: none;
+			animation: none;
+		}
+	}
+
+	@keyframes dosb-progress-bar-stripes {
+
+		from {
+			background-position: 1rem 0, 0 0;
+		}
+
+		to {
+			background-position: 0 0, 0 0;
+		}
+	}
+}

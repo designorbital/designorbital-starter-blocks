@@ -1,0 +1,10 @@
+// WordPress lists panels in the order they load, so one that loads later would
+// end up below this one. Its order keeps it last, whatever loads when.
+.block-editor-block-inspector :has(> .dosb-help-panel) {
+	display: flex;
+	flex-direction: column;
+}
+
+.dosb-help-panel {
+	order: 1;
+}

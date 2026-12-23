@@ -1,0 +1,26 @@
+// Opening Hours: no look of its own by default; the theme decides.
+
+.wp-block-designorbital-starter-blocks-opening-hours {
+	// Padding and borders stay inside the content column.
+	box-sizing: border-box;
+
+	// No browser margins at the edges, or a card has uneven space. In the
+	// editor the last block can be followed by the "Add block" button.
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child,
+	> :nth-last-child(1 of .wp-block) {
+		margin-bottom: 0;
+	}
+}
+
+// Card: a soft outline in a tint of the text colour, so it suits light and
+// dark themes. The block's own border, padding and colour settings win.
+.wp-block-designorbital-starter-blocks-opening-hours.is-style-card {
+	padding: 1.5em;
+	border: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+	border-radius: 20px;
+	overflow: hidden;
+}

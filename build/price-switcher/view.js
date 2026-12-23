@@ -1,0 +1,1 @@
+import{getContext as e,store as t}from"@wordpress/interactivity";t("designorbital-starter-blocks/price-switcher",{state:{get isPressed(){const{index:t,selected:s}=e();return t===s},get price(){const{prices:t,selected:s}=e();return t[s]||t[0]||""}},actions:{select(){const t=e();t.selected=t.index,t.announcement=t.messages[t.index]??""}}});

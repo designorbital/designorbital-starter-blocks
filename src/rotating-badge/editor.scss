@@ -1,0 +1,11 @@
+/**
+ * Editor: the ring stands still, so it can be read and edited, unless
+ * "Preview animation" is on (not saved). On the site it always turns.
+ */
+.editor-styles-wrapper .wp-block-designorbital-starter-blocks-rotating-badge:not(.is-previewing) {
+
+	.dosb-rotating-badge__ring,
+	.dosb-rotating-badge__ring svg {
+		animation: none !important;
+	}
+}

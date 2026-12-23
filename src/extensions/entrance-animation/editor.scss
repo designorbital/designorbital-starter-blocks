@@ -1,0 +1,18 @@
+@use "../shared/animation";
+@use "entrance";
+
+// "Play" in the canvas. Blocks have these classes only while it plays.
+@include animation.run(".dosb-entrance");
+@include entrance.defaults(".dosb-entrance");
+@include entrance.effects;
+
+.dosb-entrance {
+	@include entrance.play;
+}
+
+// The panel.
+.dosb-entrance-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}

@@ -1,0 +1,65 @@
+// Product Colors: small dots in the colors a product comes in. The edge is a
+// tint of the text color, so white dots show on white and black dots on black.
+
+.wp-block-designorbital-starter-blocks-product-colors {
+	box-sizing: border-box;
+	// No extra height from the theme's line height around small dots.
+	line-height: 0;
+}
+
+.dosb-product-colors__list {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: var(--dosb-product-colors-gap, 6px);
+	max-width: 100%;
+
+	// The dots follow the block's text alignment when they wrap.
+	.has-text-align-left > & {
+		justify-content: left;
+	}
+
+	.has-text-align-center > & {
+		justify-content: center;
+	}
+
+	.has-text-align-right > & {
+		justify-content: right;
+	}
+}
+
+.dosb-product-colors__dot {
+	box-sizing: border-box;
+	flex: none;
+	width: var(--dosb-product-colors-size, 14px);
+	height: var(--dosb-product-colors-size, 14px);
+	border: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+	border-radius: 50%;
+	background-position: center;
+	background-size: cover;
+	forced-color-adjust: none;
+}
+
+// Linked dots: a ring in the text color on hover and keyboard focus. The link
+// is as small as the dot, so the space between dots still opens the card.
+a.dosb-product-colors__dot {
+	display: block;
+	outline: 1.5px solid transparent;
+	outline-offset: 2px;
+	transition: outline-color 0.15s ease;
+
+	position: relative;
+
+	&:hover,
+	&:focus-visible {
+		outline-color: currentcolor;
+	}
+
+	// At least 24px to tap, also for small dots (WCAG 2.5.8). A space between
+	// dots of 10px or more keeps the tap areas apart.
+	&::after {
+		content: "";
+		position: absolute;
+		inset: min(-1px, calc((var(--dosb-product-colors-size, 14px) - 24px) / 2));
+		border-radius: 50%;
+	}
+}

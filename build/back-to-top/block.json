@@ -1,0 +1,141 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-starter-blocks/back-to-top",
+  "version": "1.0.0",
+  "title": "Back to Top (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "description": "A button that takes visitors back to the top of the page, floating in a corner after they scroll or placed anywhere.",
+  "keywords": [
+    "back to top",
+    "scroll to top",
+    "top",
+    "scroll",
+    "button",
+    "floating"
+  ],
+  "textdomain": "designorbital-starter-blocks",
+  "dosbGroup": "tools",
+  "attributes": {
+    "backToTopPlacement": {
+      "type": "string",
+      "enum": [
+        "static",
+        "fixed"
+      ],
+      "default": "fixed"
+    },
+    "backToTopPosition": {
+      "type": "string",
+      "enum": [
+        "left",
+        "right"
+      ],
+      "default": "right"
+    },
+    "backToTopOffsetX": {
+      "type": "number",
+      "default": 24
+    },
+    "backToTopOffsetY": {
+      "type": "number",
+      "default": 24
+    },
+    "backToTopShowAfter": {
+      "type": "number",
+      "default": 300
+    },
+    "backToTopDisplay": {
+      "type": "string",
+      "enum": [
+        "icon",
+        "icon-text",
+        "text"
+      ],
+      "default": "icon"
+    },
+    "backToTopText": {
+      "type": "string",
+      "default": "Back to Top"
+    },
+    "backToTopIconPosition": {
+      "type": "string",
+      "enum": [
+        "before",
+        "after",
+        "above",
+        "below"
+      ],
+      "default": "before"
+    },
+    "backToTopGap": {
+      "type": "number",
+      "default": 8
+    },
+    "backToTopIcon": {
+      "type": "string",
+      "default": "arrow-up"
+    },
+    "backToTopIconSize": {
+      "type": "number",
+      "default": 20
+    },
+    "backToTopSize": {
+      "type": "number",
+      "default": 48
+    },
+    "backToTopIconColor": {
+      "type": "string",
+      "default": ""
+    },
+    "backToTopLabel": {
+      "type": "string",
+      "default": "Back to top"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "className": true,
+    "color": {
+      "background": true,
+      "text": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "__experimentalDefaultControls": {
+        "padding": false,
+        "margin": false
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true,
+      "__experimentalDefaultControls": {
+        "radius": true
+      }
+    },
+    "shadow": true,
+    "interactivity": true
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "viewScriptModule": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

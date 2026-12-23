@@ -1,0 +1,50 @@
+// The badge itself, shared by the site and the editor's canvas.
+@mixin badge {
+	box-sizing: border-box;
+	position: absolute;
+	z-index: 1;
+	max-width: calc(100% - 24px);
+	padding: 0.35em 0.85em;
+	border-radius: var(--dosb-image-badge-radius, 4px);
+	background: var(--dosb-image-badge-background, #fff);
+	color: var(--dosb-image-badge-color, #1e1e1e);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: start;
+	pointer-events: none;
+}
+
+// Ties the badge to the picture: the figure can be wider than a small picture,
+// and in the editor it includes the caption. Older browsers use the figure.
+@mixin picture-corners($top, $right, $bottom, $left, $badge) {
+
+	@supports (anchor-scope: all) {
+		anchor-scope: --dosb-image-badge-picture;
+
+		img {
+			anchor-name: --dosb-image-badge-picture;
+		}
+
+		#{$badge} {
+			position-anchor: --dosb-image-badge-picture;
+			max-width: calc(anchor-size(width) - 24px);
+		}
+
+		#{$top} {
+			top: calc(anchor(top) + 12px);
+		}
+
+		#{$right} {
+			right: calc(anchor(right) + 12px);
+		}
+
+		#{$bottom} {
+			bottom: calc(anchor(bottom) + 12px);
+		}
+
+		#{$left} {
+			left: calc(anchor(left) + 12px);
+		}
+	}
+}

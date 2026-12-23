@@ -1,0 +1,126 @@
+/**
+ * Rotating Badge: a round badge whose ring of text turns around the block in
+ * its middle. Sizes come from the --dosb-rb-size and --dosb-rb-center chains
+ * (includes/rotating-badge.php); colors, border and fonts from the block's own
+ * settings. CSS only, no script.
+ */
+.wp-block-designorbital-starter-blocks-rotating-badge {
+	position: relative;
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	// Both set, so a grid cell or a stretched row cannot pull it out of round;
+	// the size per screen size keeps it inside small screens.
+	width: var(--dosb-rb-size, 200px);
+	height: var(--dosb-rb-size, 200px);
+	border-radius: 50%;
+
+	&.aligncenter {
+		margin-inline: auto;
+	}
+
+	.dosb-rotating-badge__rings {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.dosb-rotating-badge__ring {
+		position: absolute;
+		inset: 0;
+		animation: dosb-rotating-badge-spin var(--dosb-rb-speed, 15s) linear infinite;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+			fill: currentcolor;
+		}
+	}
+
+	&.dosb-rotating-badge--reverse .dosb-rotating-badge__ring {
+		animation-direction: reverse;
+	}
+
+	&.dosb-rotating-badge--still .dosb-rotating-badge__ring {
+		animation: none;
+	}
+
+	&.dosb-rotating-badge--pause-hover:hover .dosb-rotating-badge__ring {
+		animation-play-state: paused;
+	}
+
+	.dosb-rotating-badge__center {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--dosb-rb-center, 100px);
+		max-width: 100%;
+		text-align: center;
+
+		> * {
+			max-width: 100%;
+			margin: 0;
+		}
+
+		// A photo fills the centre; an icon with its own width stays centred.
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			margin-inline: auto;
+		}
+
+		.wp-block-image {
+			width: 100%;
+		}
+	}
+
+	// A centre with its own background is a circle of the centre size.
+	.dosb-rotating-badge__center--filled {
+		height: var(--dosb-rb-center, 100px);
+		border-radius: 50%;
+	}
+
+	.dosb-rotating-badge__link {
+		position: absolute;
+		z-index: 2;
+		inset: 0;
+		border-radius: inherit;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 3px;
+		}
+	}
+
+	.dosb-rotating-badge__sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		border: 0;
+		white-space: nowrap;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.dosb-rotating-badge__ring {
+			animation: none;
+		}
+	}
+}
+
+@keyframes dosb-rotating-badge-spin {
+
+	to {
+		transform: rotate(1turn);
+	}
+}

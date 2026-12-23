@@ -1,0 +1,58 @@
+@use "badge";
+
+.dosb-has-image-badge {
+	position: relative;
+}
+
+.dosb-image-badge {
+	@include badge.badge;
+
+	&.is-top-left,
+	&.is-top-right {
+		top: 12px;
+	}
+
+	&.is-top-left,
+	&.is-bottom-left {
+		left: 12px;
+	}
+
+	&.is-top-right,
+	&.is-bottom-right {
+		right: 12px;
+	}
+
+	&.is-bottom-left,
+	&.is-bottom-right {
+		bottom: 12px;
+	}
+}
+
+// Has no height of its own: the bottom badges hang from the picture's edge.
+.dosb-image-badge__holder {
+	display: block;
+	height: 0;
+
+	&:has(.is-bottom-left, .is-bottom-right) {
+		position: relative;
+	}
+}
+
+.dosb-has-image-badge {
+
+	@include badge.picture-corners(
+		".dosb-image-badge:is(.is-top-left, .is-top-right)",
+		".dosb-image-badge:is(.is-top-right, .is-bottom-right)",
+		".dosb-image-badge:is(.is-bottom-left, .is-bottom-right)",
+		".dosb-image-badge:is(.is-top-left, .is-bottom-left)",
+		".dosb-image-badge"
+	);
+
+	// The badge needs the figure around the picture, not the holder after it.
+	@supports (anchor-scope: all) {
+
+		.dosb-image-badge__holder:has(.dosb-image-badge) {
+			position: static;
+		}
+	}
+}

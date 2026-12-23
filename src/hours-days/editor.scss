@@ -1,0 +1,5 @@
+// Previews of the other days are clickable, like core's Post Template.
+
+.dosb-hours-days > li[role="button"] {
+	cursor: pointer;
+}

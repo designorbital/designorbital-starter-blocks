@@ -1,0 +1,63 @@
+@use "icon";
+
+// In the canvas the icon is drawn with CSS only, so WordPress's own button
+// markup and its text field stay as they are.
+.dosb-has-button-icon:not(.dosb-has-button-icon--before) .wp-block-button__link::after,
+.dosb-has-button-icon--before .wp-block-button__link::before {
+	@include icon.icon-box;
+	content: "";
+	background: currentcolor;
+	mask: var(--dosb-button-icon) center / contain no-repeat;
+}
+
+.dosb-has-button-icon--before .wp-block-button__link::before {
+	@include icon.icon-box-before;
+}
+
+[dir="rtl"] .dosb-has-button-icon--directional .wp-block-button__link::before,
+[dir="rtl"] .dosb-has-button-icon--directional .wp-block-button__link::after {
+	transform: scaleX(-1);
+}
+
+// The panel.
+.dosb-button-icon-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.dosb-button-icon-choose {
+	display: flex;
+	gap: 8px;
+
+	svg {
+		width: 24px;
+		height: 24px;
+		margin-inline-end: 8px;
+	}
+}
+
+.dosb-button-icon-picker {
+	width: 264px;
+}
+
+.dosb-button-icon-picker__grid {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 4px;
+	margin-top: 12px;
+
+	.components-button {
+		justify-content: center;
+		padding: 0;
+	}
+
+	svg {
+		width: 24px;
+		height: 24px;
+	}
+}
+
+.dosb-button-icon-picker__message {
+	margin: 12px 0 0;
+}

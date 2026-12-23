@@ -1,0 +1,82 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/price-options",
+	"version": "1.0.0",
+	"title": "Price Options (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"ancestor": [
+		"designorbital-starter-blocks/price-switcher"
+	],
+	"description": "The buttons visitors use to pick an option of the Price Switcher.",
+	"keywords": [
+		"buttons",
+		"toggle"
+	],
+	"textdomain": "designorbital-starter-blocks",
+	"dosbGroup": "content",
+	"attributes": {
+		"activeBackground": {
+			"type": "string"
+		},
+		"activeColor": {
+			"type": "string"
+		}
+	},
+	"usesContext": [
+		"dosb/priceOptions",
+		"dosb/priceSelected",
+		"dosb/priceLabel"
+	],
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"interactivity": true,
+		"layout": {
+			"allowSwitching": false,
+			"allowVerticalAlignment": false,
+			"default": {
+				"type": "flex",
+				"flexWrap": "wrap"
+			}
+		},
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			],
+			"blockGap": true
+		}
+	},
+	"styles": [
+		{
+			"name": "default",
+			"label": "Buttons",
+			"isDefault": true
+		},
+		{
+			"name": "segmented",
+			"label": "One bar"
+		}
+	],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

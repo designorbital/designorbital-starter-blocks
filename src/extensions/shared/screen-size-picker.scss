@@ -1,0 +1,18 @@
+// Seven options must fit the sidebar, so they lose their side padding.
+.dosb-screen-size-picker .dosb-screen-size-picker__option.dosb-screen-size-picker__option {
+	position: relative;
+	padding-left: 0;
+	padding-right: 0;
+	font-size: 11px;
+}
+
+.dosb-screen-size-picker .dosb-screen-size-picker__option.has-value::after {
+	content: "";
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: currentcolor;
+}

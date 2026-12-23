@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-starter-blocks/design-library",
+  "version": "1.0.0",
+  "title": "Design Library (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "description": "Browse ready-made patterns and insert them into your content.",
+  "keywords": [
+    "pattern",
+    "page",
+    "library",
+    "template"
+  ],
+  "textdomain": "designorbital-starter-blocks",
+  "supports": {
+    "html": false,
+    "customClassName": false,
+    "reusable": false
+  },
+  "dosbGroup": "tools",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

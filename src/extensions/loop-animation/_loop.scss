@@ -1,0 +1,78 @@
+// The settings of a block without its own. Set on every animated block, so a
+// block inside another one does not take over its parent's.
+@mixin defaults {
+
+	:where(.dosb-loop) {
+		--dosb-loop-duration: 4s;
+		--dosb-loop-delay: 0s;
+		--dosb-loop-easing: ease-in-out;
+		--dosb-loop-distance: 10px;
+		--dosb-loop-scale: 1.05;
+	}
+}
+
+// There and back: the duration is one full round.
+@mixin back-and-forth($name) {
+	--dosb-loop-run:
+		#{$name} calc(var(--dosb-loop-duration) / 2)
+		var(--dosb-loop-easing) var(--dosb-loop-delay) infinite alternate;
+}
+
+// The movement uses `translate`, `rotate` and `scale`, not `transform`, so it
+// leaves a block's own transform alone.
+@mixin effects {
+
+	.dosb-loop--float {
+		@include back-and-forth(dosb-loop-float);
+	}
+
+	.dosb-loop--pulse {
+		@include back-and-forth(dosb-loop-pulse);
+	}
+
+	.dosb-loop--rotate {
+		--dosb-loop-run:
+			dosb-loop-rotate var(--dosb-loop-duration)
+			var(--dosb-loop-easing) var(--dosb-loop-delay) infinite var(--dosb-loop-direction, normal);
+	}
+
+	// No specificity, so a saved value wins.
+	:where(.dosb-loop--rotate) {
+		--dosb-loop-duration: 12s;
+		--dosb-loop-easing: linear;
+		--dosb-loop-direction: normal;
+	}
+
+	@keyframes dosb-loop-float {
+
+		from {
+			translate: 0 0;
+		}
+
+		to {
+			translate: 0 calc(var(--dosb-loop-distance) * -1);
+		}
+	}
+
+	@keyframes dosb-loop-pulse {
+
+		from {
+			scale: 1;
+		}
+
+		to {
+			scale: var(--dosb-loop-scale);
+		}
+	}
+
+	@keyframes dosb-loop-rotate {
+
+		from {
+			rotate: 0deg;
+		}
+
+		to {
+			rotate: 360deg;
+		}
+	}
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-starter-blocks/day-hours",
+  "version": "0.1.0",
+  "title": "Day Hours (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "ancestor": [
+    "designorbital-starter-blocks/hours-days"
+  ],
+  "icon": "clock",
+  "description": "The opening hours of the day, such as 9:00 am – 5:00 pm, or Closed.",
+  "textdomain": "designorbital-starter-blocks",
+  "dosbGroup": "content",
+  "usesContext": [
+    "dosb/days",
+    "dosb/slots"
+  ],
+  "attributes": {
+    "closedLabel": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "color": {
+      "background": true,
+      "text": true,
+      "link": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "render": "file:./render.php",
+  "styles": [
+    {
+      "name": "default",
+      "label": "Default",
+      "isDefault": true
+    },
+    {
+      "name": "chip",
+      "label": "Chip"
+    }
+  ],
+  "style": "file:./style-index.css"
+}

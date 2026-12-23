@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-starter-blocks/price-switcher",
+  "version": "1.0.0",
+  "title": "Price Switcher (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "description": "Show one price at a time: visitors pick an option, such as a size or monthly and yearly, and every price inside follows.",
+  "keywords": [
+    "pricing",
+    "toggle",
+    "size",
+    "monthly",
+    "yearly"
+  ],
+  "textdomain": "designorbital-starter-blocks",
+  "dosbGroup": "content",
+  "attributes": {
+    "options": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    },
+    "selected": {
+      "type": "number",
+      "default": 0
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "providesContext": {
+    "dosb/priceOptions": "options",
+    "dosb/priceSelected": "selected",
+    "dosb/priceLabel": "label"
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "interactivity": true,
+    "layout": true,
+    "color": {
+      "background": true,
+      "text": true,
+      "link": true,
+      "heading": true
+    },
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ],
+      "padding": true,
+      "blockGap": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

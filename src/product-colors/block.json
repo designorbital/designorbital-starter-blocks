@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/product-colors",
+	"version": "1.0.0",
+	"title": "Product Colors (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"description": "Show the colors a WooCommerce product comes in as small dots, for example on the cards of your shop page.",
+	"keywords": [
+		"woocommerce",
+		"swatches",
+		"color swatch",
+		"variations",
+		"product"
+	],
+	"textdomain": "designorbital-starter-blocks",
+	"dosbGroup": "woocommerce",
+	"dosbRequires": "woocommerce",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"attribute": {
+			"type": "string",
+			"default": ""
+		},
+		"dotSize": {
+			"type": "number",
+			"default": 14
+		},
+		"dotGap": {
+			"type": "number",
+			"default": 6
+		},
+		"linkColors": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"interactivity": {
+			"clientNavigation": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"textAlign": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

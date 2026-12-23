@@ -1,0 +1,144 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-starter-blocks/progress-bar",
+  "version": "1.0.0",
+  "title": "Progress Bar (DesignOrbital)",
+  "category": "designorbital-starter-blocks",
+  "description": "Show a skill, goal or any value as a bar that fills when it scrolls into view, with a label, the value and stripes.",
+  "keywords": [
+    "progress",
+    "bar",
+    "skill",
+    "percentage",
+    "goal",
+    "stats"
+  ],
+  "textdomain": "designorbital-starter-blocks",
+  "dosbGroup": "content",
+  "attributes": {
+    "textAlign": {
+      "type": "string"
+    },
+    "progressBarTitle": {
+      "type": "string",
+      "default": "Web Design"
+    },
+    "progressBarTitleTag": {
+      "type": "string",
+      "enum": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "div",
+        "span",
+        "p"
+      ],
+      "default": "div"
+    },
+    "progressBarValue": {
+      "type": "number",
+      "default": 75
+    },
+    "progressBarMax": {
+      "type": "number",
+      "default": 100
+    },
+    "progressBarShowValue": {
+      "type": "boolean",
+      "default": true
+    },
+    "progressBarSuffix": {
+      "type": "string",
+      "default": "%"
+    },
+    "progressBarValuePosition": {
+      "type": "string",
+      "enum": [
+        "top",
+        "inside"
+      ],
+      "default": "top"
+    },
+    "progressBarThickness": {
+      "type": "number",
+      "default": 10
+    },
+    "progressBarRounded": {
+      "type": "boolean",
+      "default": true
+    },
+    "progressBarStriped": {
+      "type": "boolean",
+      "default": false
+    },
+    "progressBarStripedAnimated": {
+      "type": "boolean",
+      "default": false
+    },
+    "progressBarFillColor": {
+      "type": "string",
+      "default": ""
+    },
+    "progressBarFillGradient": {
+      "type": "string",
+      "default": ""
+    },
+    "progressBarTrackColor": {
+      "type": "string",
+      "default": ""
+    },
+    "progressBarValueColor": {
+      "type": "string",
+      "default": ""
+    },
+    "progressBarValueSize": {
+      "type": "string",
+      "default": ""
+    },
+    "progressBarAnimate": {
+      "type": "boolean",
+      "default": true
+    },
+    "progressBarDuration": {
+      "type": "number",
+      "default": 1.5
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "className": true,
+    "color": {
+      "background": false,
+      "text": true,
+      "gradients": false
+    },
+    "spacing": {
+      "margin": true,
+      "__experimentalDefaultControls": {
+        "margin": false
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "interactivity": true
+  },
+  "editorScript": "file:./index.js",
+  "viewScriptModule": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,91 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/opening-hours",
+	"version": "0.1.0",
+	"title": "Opening Hours (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"icon": "clock",
+	"description": "Show your opening hours, designed with WordPress blocks. Set the hours once and every Opening Hours block on the site follows, or give a block its own.",
+	"keywords": [
+		"business hours",
+		"open now",
+		"store hours",
+		"schedule"
+	],
+	"textdomain": "designorbital-starter-blocks",
+	"dosbGroup": "content",
+	"attributes": {
+		"dayFormat": {
+			"type": "string",
+			"enum": [
+				"long",
+				"short"
+			],
+			"default": "long"
+		},
+		"groupDays": {
+			"type": "boolean",
+			"default": false
+		},
+		"hoursSource": {
+			"type": "string",
+			"enum": [
+				"site",
+				"block"
+			],
+			"default": "site"
+		},
+		"ownHours": {
+			"type": "object"
+		}
+	},
+	"providesContext": {
+		"dosb/dayFormat": "dayFormat",
+		"dosb/groupDays": "groupDays",
+		"dosb/hoursSource": "hoursSource",
+		"dosb/ownHours": "ownHours"
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"background": true,
+			"text": true,
+			"link": true,
+			"heading": true
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			],
+			"padding": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "card",
+			"label": "Card"
+		}
+	],
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,53 @@
+// Day Name: in a row with the hours, the hours give way first, so a name is
+// never split.
+:where(.is-nowrap) > :where(.wp-block-designorbital-starter-blocks-day-name) {
+	flex-shrink: 0;
+}
+
+// Badge: the short name in a coloured circle, a colour per day.
+// Fixed on purpose; the --dosb-hours-badge-1 … 7 properties can change them.
+
+.wp-block-designorbital-starter-blocks-day-name.is-style-badge {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 2.75em;
+	height: 2.75em;
+	border-radius: 50%;
+	color: #fff;
+	background-color: var(--dosb-hours-badge, #475569);
+	font-size: 0.75em;
+	font-weight: 600;
+	text-transform: uppercase;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.dosb-hours-days__day:nth-child(7n + 1 of :not([hidden])) {
+	--dosb-hours-badge: var(--dosb-hours-badge-1, #2563eb);
+}
+
+.dosb-hours-days__day:nth-child(7n + 2 of :not([hidden])) {
+	--dosb-hours-badge: var(--dosb-hours-badge-2, #059669);
+}
+
+.dosb-hours-days__day:nth-child(7n + 3 of :not([hidden])) {
+	--dosb-hours-badge: var(--dosb-hours-badge-3, #d97706);
+}
+
+.dosb-hours-days__day:nth-child(7n + 4 of :not([hidden])) {
+	--dosb-hours-badge: var(--dosb-hours-badge-4, #7c3aed);
+}
+
+.dosb-hours-days__day:nth-child(7n + 5 of :not([hidden])) {
+	--dosb-hours-badge: var(--dosb-hours-badge-5, #db2777);
+}
+
+.dosb-hours-days__day:nth-child(7n + 6 of :not([hidden])) {
+	--dosb-hours-badge: var(--dosb-hours-badge-6, #ca8a04);
+}
+
+.dosb-hours-days__day:nth-child(7n + 7 of :not([hidden])) {
+	--dosb-hours-badge: var(--dosb-hours-badge-7, #dc2626);
+}

@@ -1,0 +1,418 @@
+/* stylelint-disable selector-class-pattern */
+
+// Styles for the full-menu dropdown, core's default overlay and a menu inside a
+// Navigation Overlay template part. Colours are
+// fixed defaults and currentcolor tints, so they work on any theme, and they
+// step aside when the block's own submenu and overlay colours are set.
+
+$submenu: ".wp-block-navigation__submenu-container";
+$not-overlay: ":not(:is(.is-menu-open, .dosb-nav-in-overlay) *)";
+$overlay: ".wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay)";
+
+/* Dropdown: shape */
+.wp-block-navigation[class*="dosb-nav-dropdown-"] .has-child #{$submenu}#{$not-overlay} {
+	top: calc(100% + 8px);
+	z-index: 100;
+	gap: 2px;
+	padding: 8px;
+	border: 1px solid color-mix(in srgb, currentcolor 12%, transparent);
+	border-radius: 8px;
+
+	// Keeps the menu open while the pointer crosses the gap below the parent.
+	&::after {
+		content: "";
+		position: absolute;
+		top: -9px;
+		right: 0;
+		left: 0;
+		height: 9px;
+	}
+
+	> .wp-block-navigation-item > .wp-block-navigation-item__content {
+		padding: 8px 12px;
+		border-radius: 6px;
+		transition: background-color 0.12s ease;
+
+		&:hover,
+		&:focus-visible {
+			background-color: color-mix(in srgb, currentcolor 8%, transparent);
+		}
+	}
+
+	// Core only places nested menus beside their parent from this width.
+	@media (min-width: 782px) {
+
+		#{$submenu} {
+			top: -9px;
+
+			&::after {
+				content: none;
+			}
+		}
+	}
+}
+
+/* Dropdown: colours */
+.wp-block-navigation.dosb-nav-dropdown-light,
+.wp-block-navigation.dosb-nav-dropdown-light-bordered {
+
+	.has-child #{$submenu}#{$not-overlay} {
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+		&:not(.has-background) {
+			background-color: #fff;
+		}
+
+		&:not(.has-text-color) {
+			color: #1e1e1e;
+		}
+	}
+}
+
+.wp-block-navigation.dosb-nav-dropdown-dark,
+.wp-block-navigation.dosb-nav-dropdown-dark-bordered {
+
+	.has-child #{$submenu}#{$not-overlay} {
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+		&:not(.has-background) {
+			background-color: #1e1e1e;
+		}
+
+		&:not(.has-text-color) {
+			color: #fff;
+		}
+	}
+}
+
+/* Dropdown: divider lines */
+.wp-block-navigation.dosb-nav-dropdown-light-bordered,
+.wp-block-navigation.dosb-nav-dropdown-dark-bordered {
+
+	.has-child #{$submenu}#{$not-overlay} {
+		gap: 0;
+
+		> .wp-block-navigation-item {
+			padding-top: 4px;
+			padding-bottom: 4px;
+			border-bottom: 1px solid color-mix(in srgb, currentcolor 12%, transparent);
+
+			&:first-child {
+				padding-top: 0;
+			}
+
+			&:last-child {
+				padding-bottom: 0;
+				border-bottom: none;
+			}
+		}
+	}
+}
+
+/* Dropdown: opening only, because core collapses a closed menu to zero size */
+@media (prefers-reduced-motion: no-preference) {
+
+	.wp-block-navigation[class*="dosb-nav-dropdown-"] {
+
+		.has-child:not(.open-on-click):hover > #{$submenu}#{$not-overlay},
+		.has-child:not(.open-on-click):not(.open-on-hover-click):focus-within > #{$submenu}#{$not-overlay},
+		.has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ #{$submenu}#{$not-overlay} {
+			animation: dosb-nav-dropdown-in 0.16s ease-out;
+		}
+	}
+}
+
+@keyframes dosb-nav-dropdown-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Overlay: shape */
+.wp-block-navigation[class*="dosb-nav-overlay-"] #{$overlay} {
+	padding: clamp(24px, 6vw, 64px);
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation-duration: 0.2s;
+	}
+
+	.wp-block-navigation__container,
+	.wp-block-page-list {
+		gap: 20px;
+	}
+
+	.wp-block-navigation-item__content {
+		font-size: 1.25em;
+		line-height: 1.3;
+	}
+
+	.has-child #{$submenu} {
+		gap: 12px;
+		padding: 12px 16px 0;
+
+		.wp-block-navigation-item__content {
+			font-size: 1em;
+		}
+	}
+}
+
+/* Overlay: colours */
+.wp-block-navigation.dosb-nav-overlay-light #{$overlay},
+.wp-block-navigation.dosb-nav-overlay-light-bordered #{$overlay} {
+
+	&:not(.has-background) {
+		background-color: #fff;
+	}
+
+	&:not(.has-text-color) {
+		color: #1e1e1e;
+	}
+}
+
+.wp-block-navigation.dosb-nav-overlay-dark #{$overlay},
+.wp-block-navigation.dosb-nav-overlay-dark-bordered #{$overlay} {
+
+	&:not(.has-background) {
+		background-color: #1e1e1e;
+	}
+
+	&:not(.has-text-color) {
+		color: #fff;
+	}
+}
+
+/* Overlay: divider lines between the top-level items */
+.wp-block-navigation.dosb-nav-overlay-light-bordered #{$overlay},
+.wp-block-navigation.dosb-nav-overlay-dark-bordered #{$overlay} {
+
+	.wp-block-navigation__container,
+	.wp-block-page-list {
+		width: 100%;
+	}
+
+	.wp-block-navigation__container > .wp-block-navigation-item,
+	.wp-block-page-list > .wp-block-navigation-item {
+		width: 100%;
+		padding-bottom: 20px;
+		border-bottom: 1px solid color-mix(in srgb, currentcolor 12%, transparent);
+
+		&:last-child {
+			padding-bottom: 0;
+			border-bottom: none;
+		}
+	}
+}
+
+/*
+ * A menu inside a Navigation Overlay template part. The overlay sits inside the
+ * header's Navigation block, so these rules need the menu's own class within an
+ * open overlay, and the header's style never reaches them. The editor shows the
+ * overlay on its own, with its own class. WordPress opens and closes the
+ * sub-menus; "Click" and "Hover" show a box, "Always" a plain list.
+ *
+ * !important: themes set sub-menu padding and gap that way in theme.json.
+ */
+$menu: ":is(.is-menu-open .wp-block-navigation, .dosb-nav-in-overlay)";
+$line: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+
+#{$menu}[class*="dosb-nav-dropdown-"] {
+
+	/* Rows */
+	&.is-vertical {
+
+		&,
+		> .wp-block-navigation__container,
+		.wp-block-page-list,
+		.wp-block-navigation-item {
+			width: 100%;
+			align-items: stretch;
+		}
+
+		.wp-block-navigation-item__content {
+			flex-grow: 1;
+			padding-top: 0.5em;
+			padding-bottom: 0.5em;
+			text-align: start;
+		}
+
+		.has-child:not(.open-always):not(.has-child .has-child) {
+			flex-wrap: nowrap;
+
+			> .wp-block-navigation__submenu-icon {
+				display: flex;
+				flex-shrink: 0;
+				align-items: center;
+				justify-content: flex-end;
+				width: 2em;
+				height: auto;
+				margin: 0;
+
+				svg {
+					width: 0.6em;
+					height: 0.6em;
+					margin: 0;
+				}
+			}
+
+			// The whole row is the button, so the arrow sits on top of it.
+			&.open-on-click > .wp-block-navigation__submenu-icon {
+				margin-left: -2em;
+			}
+
+			> #{$submenu} {
+				right: 0;
+				left: 0;
+				min-width: 100% !important;
+			}
+		}
+	}
+
+	/* Sub-menus */
+	.has-child > #{$submenu} {
+		box-sizing: border-box;
+		gap: 0 !important;
+		font-size: max(0.75em, min(1em, 16px));
+	}
+
+	.has-child:not(.open-always) > #{$submenu} {
+		z-index: 100;
+		padding: 8px !important;
+		border: $line;
+		border-radius: 8px;
+
+		.wp-block-navigation-item__content {
+			padding: 8px 12px !important;
+			border-radius: 6px;
+			transition: background-color 0.12s ease;
+
+			&:hover,
+			&:focus-visible {
+				background-color: color-mix(in srgb, currentcolor 8%, transparent);
+			}
+		}
+	}
+
+	.has-child.open-always {
+		display: block;
+
+		> .wp-block-navigation__submenu-icon {
+			display: none;
+		}
+
+		> .wp-block-navigation-item__content {
+			display: block;
+		}
+
+		> #{$submenu} {
+			width: 100%;
+			padding: 0 0 0.75em !important;
+
+			.wp-block-navigation-item__content {
+				padding: 0.4em 0 !important;
+			}
+		}
+	}
+
+	/* A sub-menu in a sub-menu: an indented list, shown with its parent. */
+	.has-child .has-child {
+		display: block;
+
+		> .wp-block-navigation-item__content {
+			display: block;
+			width: 100%;
+		}
+
+		> .wp-block-navigation__submenu-icon {
+			display: none;
+		}
+
+		> #{$submenu}#{$submenu} {
+			position: static;
+			visibility: inherit;
+			width: auto;
+			min-width: 0 !important;
+			height: auto;
+			margin: 4px 0 8px 12px;
+			padding: 0 0 0 4px !important;
+			overflow: visible;
+			border: 0;
+			border-left: $line;
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+			font-size: max(0.9em, min(1em, 15px));
+			opacity: 1;
+
+			&::before {
+				content: none;
+			}
+		}
+
+		&.open-always > #{$submenu}#{$submenu} {
+			margin-left: 0;
+			padding-left: 16px !important;
+		}
+	}
+}
+
+/* Overlay menu: colours of the box */
+#{$menu}.dosb-nav-dropdown-light,
+#{$menu}.dosb-nav-dropdown-light-bordered {
+
+	.has-child:not(.open-always) > #{$submenu} {
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+		&:not(.has-background) {
+			background-color: #fff;
+		}
+
+		&:not(.has-text-color) {
+			color: #1e1e1e;
+		}
+	}
+}
+
+#{$menu}.dosb-nav-dropdown-dark,
+#{$menu}.dosb-nav-dropdown-dark-bordered {
+
+	.has-child:not(.open-always) > #{$submenu} {
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+		&:not(.has-background) {
+			background-color: #1e1e1e;
+		}
+
+		&:not(.has-text-color) {
+			color: #fff;
+		}
+	}
+}
+
+/* Overlay menu: lines between the rows, and between the links in a box */
+#{$menu}.dosb-nav-dropdown-light-bordered,
+#{$menu}.dosb-nav-dropdown-dark-bordered {
+
+	&.is-vertical > .wp-block-navigation__container {
+
+		> .wp-block-navigation-item,
+		> .wp-block-page-list > .wp-block-navigation-item {
+			border-bottom: $line;
+		}
+	}
+
+	.has-child:not(.open-always):not(.has-child .has-child) > #{$submenu} {
+
+		> .wp-block-navigation-item:not(:last-child) {
+			margin-bottom: 4px;
+			padding-bottom: 4px;
+			border-bottom: $line;
+		}
+	}
+}

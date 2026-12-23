@@ -1,0 +1,106 @@
+/**
+ * Countdown Timer: front end and editor.
+ *
+ * Numbers and labels use the theme's text size until the block's own Font
+ * size is set, which changes both; Label size changes the labels alone.
+ * Colors default to currentColor tints, never to theme presets. Set only
+ * when chosen: --dosb-countdown-gap, --dosb-countdown-label-size,
+ * --dosb-countdown-label-color and --dosb-countdown-box.
+ */
+
+.wp-block-designorbital-starter-blocks-countdown {
+	line-height: 1;
+}
+
+.dosb-countdown__units {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: center;
+	gap: var(--dosb-countdown-gap, 0.4em);
+
+	.is-justified-left & {
+		justify-content: flex-start;
+	}
+
+	.is-justified-right & {
+		justify-content: flex-end;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.dosb-countdown__unit {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.2em;
+	min-width: 1.6em;
+	text-align: center;
+}
+
+.dosb-countdown__number {
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.dosb-countdown__label {
+	color: var(--dosb-countdown-label-color, color-mix(in srgb, currentColor 70%, transparent));
+	// Same size as the numbers until Label size is set.
+	font-size: var(--dosb-countdown-label-size, 1em);
+	line-height: 1.4;
+}
+
+.dosb-countdown__separator {
+	line-height: 1;
+	opacity: 0.5;
+}
+
+// Boxed and Outlined: the label sits inside the box, and the separator
+// lines up with the middle of the box.
+.is-style-boxed,
+.is-style-outlined {
+
+	.dosb-countdown__unit {
+		min-width: 2.2em;
+		padding: 0.35em 0.45em;
+		border-radius: 8px;
+	}
+
+	.dosb-countdown__separator {
+		align-self: center;
+	}
+}
+
+.is-style-boxed .dosb-countdown__unit {
+	background: var(--dosb-countdown-box, color-mix(in srgb, currentColor 8%, transparent));
+}
+
+.is-style-outlined .dosb-countdown__unit {
+	border: 2px solid var(--dosb-countdown-box, color-mix(in srgb, currentColor 25%, transparent));
+}
+
+// Shown when time runs out.
+.dosb-countdown__after {
+	line-height: 1.4;
+	text-align: center;
+
+	.is-justified-left & {
+		text-align: left;
+	}
+
+	.is-justified-right & {
+		text-align: right;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.dosb-countdown__message {
+	margin: 0;
+	font-weight: 600;
+}

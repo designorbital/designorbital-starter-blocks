@@ -1,0 +1,7 @@
+// The design window: a grid of pattern previews, like core's Query Loop.
+
+.dosb-design-modal .block-editor-block-patterns-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 24px;
+}

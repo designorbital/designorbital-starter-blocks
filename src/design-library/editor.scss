@@ -1,0 +1,498 @@
+@use "../shared/tokens";
+
+.dosb-ui {
+
+	@include tokens.tokens;
+}
+
+/* Toolbar button */
+.dosb-toolbar-slot {
+	display: flex;
+	align-items: center;
+	margin-left: 8px;
+}
+
+.dosb-toolbar-button.components-button {
+	gap: 8px;
+	padding: 0 12px 0 6px;
+	white-space: nowrap;
+}
+
+// A white tile keeps the logo's blues readable on any admin colour scheme.
+.dosb-toolbar-button__logo {
+	width: 18px;
+	height: 18px;
+	padding: 2px;
+	border-radius: 4px;
+	background: #fff;
+	box-sizing: border-box;
+}
+
+@media (max-width: 781px) {
+
+	.dosb-toolbar-button__label {
+		display: none;
+	}
+
+	.dosb-toolbar-button.components-button {
+		padding: 0 6px;
+	}
+}
+
+/* Modal shell */
+.dosb-library.components-modal__frame {
+
+	// Keep WordPress's absolute positioning: the header sits inside the content
+	// row, so taking it out of absolute would squeeze the body to no width.
+	.components-modal__header {
+		height: 64px;
+		padding: 0 16px 0 24px;
+		border-bottom: 1px solid var(--dosb-border);
+	}
+
+	.components-modal__header-heading {
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.components-modal__content {
+		margin: 64px 0 0;
+		padding: 0;
+		overflow: hidden;
+	}
+
+	// The content wrapper after the header fills the modal.
+	.components-modal__content > div:not(.components-modal__header) {
+		min-width: 0;
+		height: 100%;
+	}
+}
+
+/* Patterns / Pages switch, centred in the header */
+.dosb-library__tabs {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: var(--dosb-radius-sm);
+	background: var(--dosb-surface-muted);
+	transform: translate(-50%, -50%);
+}
+
+.dosb-library__tab {
+	min-width: 88px;
+	height: 32px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: var(--dosb-text-muted);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s;
+
+	&:hover:not(:disabled) {
+		color: var(--dosb-text);
+	}
+
+	&[aria-pressed="true"] {
+		background: var(--dosb-surface);
+		box-shadow: var(--dosb-shadow);
+		color: var(--dosb-text);
+	}
+
+	&:disabled {
+		cursor: default;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--dosb-accent);
+		outline-offset: 1px;
+	}
+}
+
+/* Body layout */
+.dosb-library__body {
+	display: grid;
+	grid-template-areas:
+		"sidebar main"
+		"footer footer";
+	grid-template-rows: minmax(0, 1fr) auto;
+	grid-template-columns: 240px minmax(0, 1fr);
+	height: 100%;
+}
+
+.dosb-library__sidebar {
+	grid-area: sidebar;
+	padding: 16px 12px;
+	border-right: 1px solid var(--dosb-border);
+	overflow-y: auto;
+
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+	}
+}
+
+.dosb-library__category {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	min-height: 36px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--dosb-radius-sm);
+	background: transparent;
+	color: var(--dosb-text);
+	font-size: 13px;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.15s;
+
+	&:hover {
+		background: var(--dosb-hover);
+	}
+
+	&[aria-pressed="true"] {
+		background: var(--dosb-surface-muted);
+		font-weight: 600;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--dosb-accent);
+		outline-offset: -2px;
+	}
+}
+
+.dosb-library__category-count {
+	color: var(--dosb-text-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.dosb-library__main {
+	display: flex;
+	flex-direction: column;
+	grid-area: main;
+	padding: 24px;
+	background: var(--dosb-surface-muted);
+	overflow-y: auto;
+}
+
+.dosb-library__logo {
+	display: block;
+	width: 24px;
+	height: 24px;
+	margin-right: 8px;
+}
+
+.dosb-library__state {
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	align-items: center;
+	margin: 0;
+	color: var(--dosb-text-muted);
+}
+
+.dosb-library__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+	gap: 20px;
+
+	&.is-pages {
+		grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+	}
+}
+
+.dosb-library__footer {
+	display: flex;
+	grid-area: footer;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 8px;
+	min-height: 64px;
+	padding: 10px 24px;
+	border-top: 1px solid var(--dosb-border);
+	background: var(--dosb-surface);
+}
+
+.dosb-library__status {
+	flex: 1;
+	min-width: 0;
+	color: var(--dosb-text-muted);
+	font-size: 13px;
+}
+
+.dosb-library__error {
+	color: #b32d2e;
+}
+
+/* Cards */
+.dosb-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	border-radius: var(--dosb-radius);
+	background: var(--dosb-surface);
+	box-shadow: var(--dosb-shadow);
+	overflow: hidden;
+	cursor: pointer;
+	transition: box-shadow 0.15s, transform 0.15s;
+
+	&:hover {
+		box-shadow: var(--dosb-shadow-raised);
+		transform: translateY(-1px);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--dosb-accent);
+		outline-offset: 2px;
+	}
+
+	&.is-selected {
+		box-shadow: 0 0 0 2px var(--dosb-accent), var(--dosb-shadow-raised);
+	}
+}
+
+.dosb-card__preview {
+	height: 260px;
+	background: var(--dosb-surface);
+	overflow: hidden;
+	// Lets clicks on the preview's iframe reach the card.
+	pointer-events: none;
+
+	.is-pages & {
+		height: 400px;
+	}
+}
+
+// Each preview fades in as it is drawn.
+.dosb-card__preview .block-editor-block-preview__container {
+	animation: dosb-library-fade-in 0.3s ease;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
+@keyframes dosb-library-fade-in {
+
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+.dosb-card__preview-state {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+}
+
+.dosb-card__marker {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--dosb-accent);
+	color: #fff;
+	fill: currentcolor;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.dosb-card__footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 8px 14px;
+	border-top: 1px solid var(--dosb-border);
+}
+
+.dosb-card__title {
+	font-size: 13px;
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Plan filter and badge */
+.dosb-library__tiers {
+	display: flex;
+	flex-shrink: 0;
+	gap: 2px;
+	padding: 3px;
+	border-radius: var(--dosb-radius-sm);
+	background: var(--dosb-surface-muted);
+
+	.dosb-library__tab {
+		flex: 1;
+		min-width: 0;
+		height: 28px;
+		padding: 0 12px;
+	}
+}
+
+// The separator between the filter and the categories.
+.dosb-library__sidebar .dosb-library__tiers + ul {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--dosb-border);
+}
+
+.dosb-card__pro {
+
+	@include tokens.pro-badge;
+	flex-shrink: 0;
+}
+
+/* Previews: a picture and a link, no selection */
+.dosb-card.is-preview {
+	cursor: default;
+}
+
+// Scaled to the card's width like the live previews: the whole width is
+// shown, and a tall design runs off the bottom of the box.
+.dosb-card__screenshot {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.dosb-card__overlay {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 260px;
+	background: rgba(0, 0, 0, 0.45);
+	opacity: 0;
+	transition: opacity 0.15s;
+
+	.is-pages & {
+		height: 400px;
+	}
+
+	.dosb-card:hover &,
+	&:focus-within {
+		opacity: 1;
+	}
+}
+
+/* Small screens: categories become a scrolling row */
+@media (max-width: 781px) {
+
+	.dosb-library.components-modal__frame {
+
+		.components-modal__header {
+			padding: 0 8px 0 16px;
+		}
+
+		.components-modal__header-heading-container {
+			display: none;
+		}
+	}
+
+	.dosb-library__tabs {
+		position: static;
+		transform: none;
+	}
+
+	.dosb-library__tab {
+		min-width: 76px;
+	}
+
+	.dosb-library__body {
+		grid-template-areas:
+			"sidebar"
+			"main"
+			"footer";
+		grid-template-rows: auto minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.dosb-library__sidebar {
+		display: flex;
+		align-items: center;
+		padding: 8px 16px;
+		border-right: 0;
+		border-bottom: 1px solid var(--dosb-border);
+		overflow-x: auto;
+		overflow-y: hidden;
+
+		ul {
+			flex-direction: row;
+			width: max-content;
+		}
+	}
+
+	.dosb-library__main {
+		padding: 16px;
+	}
+
+	.dosb-library__footer {
+		padding: 10px 16px;
+	}
+
+	// The filter sits beside the categories row.
+	.dosb-library__sidebar .dosb-library__tiers + ul {
+		margin-top: 0;
+		margin-left: 12px;
+		padding-top: 0;
+		padding-left: 12px;
+		border-top: 0;
+		border-left: 1px solid var(--dosb-border);
+	}
+
+	// No hover on touch screens, so the button stays visible.
+	.dosb-card__overlay {
+		opacity: 1;
+		background: none;
+		align-items: flex-end;
+		padding-bottom: 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.dosb-card,
+	.dosb-card__overlay,
+	.dosb-library__tab,
+	.dosb-library__category {
+		transition: none;
+	}
+
+	.dosb-card:hover {
+		transform: none;
+	}
+}

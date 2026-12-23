@@ -1,0 +1,20 @@
+// Day Hours. Chip: the hours on a soft tile, in a tint of the text colour.
+
+.wp-block-designorbital-starter-blocks-day-hours.is-style-chip {
+	width: fit-content;
+	padding: 0.3em 0.8em;
+	border-radius: 8px;
+	background-color: color-mix(in srgb, currentcolor 9%, transparent);
+	font-size: 0.9em;
+	font-weight: 600;
+}
+
+// Hours on two lines keep to the side of the row or stack they are in. The
+// text alignment setting wins.
+:where(.is-content-justification-space-between) > :where(.wp-block-designorbital-starter-blocks-day-hours) {
+	text-align: end;
+}
+
+:where(.is-vertical.is-content-justification-center) > :where(.wp-block-designorbital-starter-blocks-day-hours) {
+	text-align: center;
+}

@@ -1,0 +1,91 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/image-comparison",
+	"version": "1.0.0",
+	"title": "Image Comparison (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"description": "Compare two images with a divider visitors drag, such as before and after.",
+	"keywords": [
+		"before after",
+		"compare",
+		"comparison",
+		"slider",
+		"difference",
+		"image"
+	],
+	"textdomain": "designorbital-starter-blocks",
+	"dosbGroup": "content",
+	"attributes": {
+		"beforeId": {
+			"type": "number"
+		},
+		"beforeUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"afterId": {
+			"type": "number"
+		},
+		"afterUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"afterAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"sizeSlug": {
+			"type": "string",
+			"default": "large"
+		},
+		"position": {
+			"type": "number",
+			"default": 50
+		},
+		"direction": {
+			"type": "string",
+			"enum": [ "horizontal", "vertical" ],
+			"default": "horizontal"
+		},
+		"showLabels": {
+			"type": "boolean",
+			"default": false
+		},
+		"beforeLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"afterLabel": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"interactivity": true,
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"dimensions": {
+			"aspectRatio": true
+		},
+		"spacing": {
+			"margin": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"shadow": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

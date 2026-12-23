@@ -1,0 +1,109 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "designorbital-starter-blocks/open-status",
+	"version": "0.1.0",
+	"title": "Open Status (DesignOrbital)",
+	"category": "designorbital-starter-blocks",
+	"icon": "store",
+	"description": "Shows whether you are open now and when that changes, such as “Open now · closes at 5:00 pm”. Stays right on cached pages.",
+	"keywords": [
+		"open now",
+		"closed",
+		"business hours",
+		"opening hours"
+	],
+	"textdomain": "designorbital-starter-blocks",
+	"dosbGroup": "content",
+	"attributes": {
+		"openLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"closedLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"showDetail": {
+			"type": "boolean",
+			"default": true
+		},
+		"marker": {
+			"type": "string",
+			"default": "none"
+		},
+		"openColor": {
+			"type": "string"
+		},
+		"closedColor": {
+			"type": "string"
+		},
+		"hoursSource": {
+			"type": "string",
+			"enum": [
+				"site",
+				"block"
+			],
+			"default": "site"
+		},
+		"ownHours": {
+			"type": "object"
+		}
+	},
+	"usesContext": [
+		"dosb/hoursSource",
+		"dosb/ownHours"
+	],
+	"supports": {
+		"html": false,
+		"interactivity": true,
+		"color": {
+			"background": true,
+			"text": true,
+			"link": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		}
+	},
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "pill",
+			"label": "Pill"
+		},
+		{
+			"name": "banner",
+			"label": "Banner"
+		}
+	],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
