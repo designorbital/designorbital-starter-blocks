@@ -8,7 +8,7 @@ Free Gutenberg blocks, block extensions and a Design Library of ready-made patte
 
 DesignOrbital Starter Blocks adds sliders, countdowns, counters, opening hours and other useful blocks to the WordPress block editor (Gutenberg), together with a Design Library of 300+ ready-made patterns, 200 of them free.
 
-[View All Blocks](https://designorbital.com/block-plugin/designorbital-starter-blocks/) | [Documentation](https://designorbital.com/wordpress-docs/) | [Free Themes](https://designorbital.com/theme-price/free/) | [Go Pro](https://designorbital.com/wordpress-plugin/designorbital-starter-blocks-plugin/)
+[View All Blocks](https://designorbital.com/block-plugin/designorbital-starter-blocks/) | [Documentation](https://designorbital.com/wordpress-docs/) | [Free Themes](https://designorbital.com/theme-price/free/) | [GitHub](https://github.com/designorbital/designorbital-starter-blocks) | [Go Pro](https://designorbital.com/wordpress-plugin/designorbital-starter-blocks-plugin/)
 
 * 27 free blocks and extensions, with no account and no limits.
 * Works with any block theme and follows your theme's colors and fonts.
@@ -194,25 +194,34 @@ This plugin downloads its Design Library and the images used by its designs from
 
 Some designs are shown as a screenshot. Your browser loads those screenshot images from the same address while the Design Library is open, which sends your IP address and the standard details your browser includes with any image request.
 
-Cloudflare's terms and privacy policy apply: https://www.cloudflare.com/website-terms/ and https://www.cloudflare.com/privacypolicy/
+Cloudflare's [terms](https://www.cloudflare.com/website-terms/) and [privacy policy](https://www.cloudflare.com/privacypolicy/) apply.
 
 ## Source code
 
-The files in the plugin's `build` folder are minified. The full, readable source of the scripts and styles is public on GitHub: https://github.com/designorbital/designorbital-starter-blocks
+The full source code of this plugin is public: see [DesignOrbital Starter Blocks on GitHub](https://github.com/designorbital/designorbital-starter-blocks). The scripts and styles in the plugin's `build` folder are the minified version of it.
 
-To build it:
+To build the plugin yourself:
 
-1. Install Node.js 20 or later.
-2. Download the source from GitHub.
+1. Install [Node.js](https://nodejs.org/) 20 or later.
+2. Download the source code from [GitHub](https://github.com/designorbital/designorbital-starter-blocks).
 3. In its folder, run `npm install`, then `npm run build`.
 
 The built files are written to the `build` folder.
 
+### Help us improve it
+
+Are you a developer? We would love your help to make this plugin better for everyone.
+
+* Found a bug or have an idea? [Open an issue on GitHub](https://github.com/designorbital/designorbital-starter-blocks/issues).
+* Want to fix or improve something? [Send a pull request](https://github.com/designorbital/designorbital-starter-blocks/pulls). For a bigger change, please open an issue first, so we can talk about it.
+
+We read every issue and pull request, and the changes we accept go into the next version.
+
 ## Credits
 
-* The slider uses Swiper by Vladimir Kharlampidi, released under the MIT License: https://swiperjs.com
-* The photos in the Design Library designs are released under CC0 (public domain) and come from StockSnap (https://stocksnap.io/) and PxHere (https://pxhere.com/).
-* The icons in the Design Library designs are from Phosphor Icons (https://phosphoricons.com/), released under the MIT License.
+* The slider uses [Swiper](https://swiperjs.com/) by Vladimir Kharlampidi, released under the MIT License.
+* The photos in the Design Library designs are released under CC0 (public domain) and come from [StockSnap](https://stocksnap.io/) and [PxHere](https://pxhere.com/).
+* The icons in the Design Library designs are from [Phosphor Icons](https://phosphoricons.com/), released under the MIT License.
 
 ## Changelog
 
@@ -222,7 +231,7 @@ The built files are written to the `build` folder.
 * New: The Dashboard has a new layout with a Get started page, and shows how many blocks and extensions are on.
 * Tweak: Block names end with (DesignOrbital), so you can see which plugin a block comes from.
 * Tweak: The settings page is called Opening Hours (Starter Blocks) when our Opening Hours plugin is active too.
-* Tweak: The readable source code is now on GitHub, so the plugin is smaller.
+* Tweak: The readable source code is now [on GitHub](https://github.com/designorbital/designorbital-starter-blocks), so the plugin is smaller.
 
 ### 1.0.4 - 2026-12-21
 * Tweak: The Extensions screen shows the new Pro extension, Cursor Pattern Reveal.
